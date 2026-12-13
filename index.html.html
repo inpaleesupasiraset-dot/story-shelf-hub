@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ห้องสมุดตามใจ</title>
+<meta name="claude:search" content="เว็บห้องสมุดตามใจ ร้านหนังสือออนไลน์ที่ให้เลือกหนังสือตามเวลาที่มีและความรู้สึกตอนนี้ แทนการเลือกตามหมวด มีหน้าแรกพร้อมปกเรียงเป็นพัด ชั้นหนังสือ ประวัติการอ่าน เล่มโปรด จำตำแหน่งที่อ่านค้าง ส่วนเขียนเรื่องของตัวเอง ชั้นรวมจากผู้อ่านที่เจ้าของตรวจแล้วพร้อมปุ่มรายงาน หน้าความเป็นส่วนตัวและปุ่มลบข้อมูล และตัวปรับแต่งเทมเพลต ชุดสี ตัวอักษร ปกหนังสือ เรื่องบนชั้นหลักเป็นเนื้อหาสมมติ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&family=Mali:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#e6eae4; --panel:#f3f5f0; --ink:#1b2433; --soft:#4d596b; --line:#c3cbc0; --accent:#a8323f; --on-accent:#fff; --hero:#172033; --hero-ink:#eef0f5; --lamp:#ebb94f;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121821; --panel:#1b2330; --ink:#e8ebf1; --soft:#a3aebf; --line:#2f3b4d; --accent:#ebb94f; --on-accent:#1b1405; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#121821; --panel:#1b2330; --ink:#e8ebf1; --soft:#a3aebf; --line:#2f3b4d; --accent:#ebb94f; --on-accent:#1b1405; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff,"Noto Serif Thai",Georgia,"Tahoma",serif);line-height:1.85;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:48px 22px 72px}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.35;font-weight:800;margin:0 0 .4em;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 36px;max-width:34em}
+.sentence{font-size:clamp(1.25rem,4vw,1.7rem);line-height:2.1;margin:0 0 20px;font-weight:600}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--accent);padding:0 .3em;text-align:center;color:var(--accent);transition:color .2s}
+.blank.empty{color:var(--soft);font-weight:400}
+.group{margin:0 0 22px}
+.group h2{font-size:1rem;font-weight:600;color:var(--soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+button.chip{font:inherit;font-size:.98rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 18px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button.chip:hover{border-color:var(--accent)}
+button.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stage{margin-top:40px;min-height:300px}
+[id]{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);color:var(--hero-ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hero)}
+.top>div{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top b{font-size:1.2rem;font-weight:800}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top a{color:var(--hero-ink);text-decoration:none;opacity:.85;font-size:.95rem}
+.top a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--lamp);text-underline-offset:6px}
+.hero{background:var(--hero);color:var(--hero-ink);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;width:560px;height:560px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(235,185,79,.28),rgba(235,185,79,0) 68%)}
+.hero .in{position:relative;max-width:1040px;margin:0 auto;padding:56px 22px 64px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.25;margin:0 0 .5em}
+.hero p{color:#c9d0dd;max-width:26em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{padding:9px 24px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--lamp)}
+.cta .p{background:var(--lamp);color:#1b1405}
+.cta .s{color:var(--hero-ink)}
+.fan{display:flex;justify-content:center;padding:20px 0}
+.fan .mini{width:112px;flex:none;margin:0 -12px;transform:rotate(var(--r)) translateY(var(--y))}
+.fan .mini:hover{transform:rotate(var(--r)) translateY(calc(var(--y) - 14px))}
+.sec{font-size:1.6rem;margin:0 0 6px}
+:root[data-theme="sepia"]{--bg:#efe7d6;--panel:#f7f1e3;--ink:#2f2a22;--soft:#6a5f4e;--line:#d6c9ac;--accent:#a8323f;--on-accent:#fff;color-scheme:light}
+.panel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);right:12px;z-index:40;width:min(340px,92vw);max-height:78vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.panel[hidden]{display:none}
+.prow{margin:0 0 14px}
+.prow>span{display:block;font-size:.9rem;color:var(--soft);margin-bottom:6px}
+.panel input[type=range]{width:100%;accent-color:var(--accent)}
+.panel .chips{gap:8px}
+.panel button.chip{padding:3px 14px;font-size:.9rem}
+.hero p{color:var(--hero-soft,#c9d0dd)}
+footer{color:var(--hero-soft,#c9d0dd)}
+.cta .p{color:var(--on-lamp,#1b1405)}
+.tpls{margin-top:26px}
+.tpls span{display:block;font-size:.9rem;color:var(--hero-soft,#c9d0dd);margin-bottom:8px}
+.tpls .chips{gap:8px}
+.tpls button.chip{padding:3px 14px;font-size:.9rem}
+.dots{display:flex;flex-wrap:wrap;gap:10px}
+button.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;font:inherit;font-size:.62rem;color:var(--ink);background:var(--panel);padding:0;transition:transform .15s}
+button.dot:hover{transform:scale(1.12)}
+button.dot[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+button.mini{position:relative}
+.sy{position:absolute;right:12px;bottom:10px;font-style:normal;font-size:1.5rem;opacity:.85;pointer-events:none}
+.cover .t,button.mini b{font-family:var(--cf,inherit);text-align:var(--ca,left)}
+[data-cr] .cover,[data-cr] .mini{border-radius:var(--cr)!important}
+[data-nr] .cover::after{display:none}
+.pv{width:104px;margin:0 0 12px}
+#cvb{margin-left:10px}
+.img .t,.img b{color:transparent!important}
+.panel select{width:100%;font:inherit;padding:6px 8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+.hist{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:18px 0}
+button.hitem{font:inherit;color:var(--ink);text-align:left;display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+button.hitem:hover{border-color:var(--accent)}
+.hitem .htx{display:flex;flex-direction:column;line-height:1.5}
+.hitem small{color:var(--soft)}
+.th{width:44px;aspect-ratio:2/3;border-radius:2px 5px 5px 2px;border-left:6px solid rgba(0,0,0,.28);flex:none;position:relative}
+.th .sy{font-size:.8rem;right:4px;bottom:3px}
+.write{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.wform{display:grid;gap:14px;max-width:620px;margin-top:18px}
+.wform label{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--soft)}
+.wform input,.wform textarea,.wform select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.wform textarea{resize:vertical;line-height:1.8}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wmsg{margin:0;color:var(--soft);font-size:.9rem;min-height:1.4em}
+.mrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.mrow .htx{flex:1;min-width:140px;display:flex;flex-direction:column;line-height:1.5}
+.mrow small{color:var(--soft)}
+.mrow .tool{padding:2px 12px}
+@media (max-width:560px){.wrow{grid-template-columns:1fr}}
+.top .sv{font-size:.8rem;opacity:.8}
+.review input,.review textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.review summary{cursor:pointer;color:var(--soft)}
+.rlist{display:grid;gap:12px;margin:18px 0}
+:root[data-tpl="mag"]{--bg:#fff;--panel:#f3f3f1;--ink:#111;--soft:#555;--line:#111;--accent:#d62828;--on-accent:#fff;--hero:#fff;--hero-ink:#111;--hero-soft:#444;--lamp:#d62828;--on-lamp:#fff;color-scheme:light}
+[data-tpl="mag"] .hero::before{display:none}
+[data-tpl="mag"] .top{border-bottom:1px solid #111}
+[data-tpl="mag"] .hero{border-bottom:4px solid #111}
+[data-tpl="mag"] .hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5rem);line-height:1.1;letter-spacing:-.02em}
+[data-tpl="mag"] button.chip,[data-tpl="mag"] .btn,[data-tpl="mag"] .cta a,[data-tpl="mag"] button.tool{border-radius:0}
+[data-tpl="mag"] .cover,[data-tpl="mag"] .mini{border-radius:0;box-shadow:6px 6px 0 #111}
+[data-tpl="mag"] footer{border-top:4px solid #111}
+:root[data-tpl="soft"]{--bg:#f3f0fb;--panel:#fff;--ink:#2d2a4a;--soft:#6a678a;--line:#ddd7f1;--accent:#6d4be0;--on-accent:#fff;--hero:#e3dcfa;--hero-ink:#2d2a4a;--hero-soft:#4f4b73;--lamp:#6d4be0;--on-lamp:#fff;--ff:"Noto Sans Thai",Tahoma,sans-serif;color-scheme:light}
+[data-tpl="soft"] .hero::before{background:radial-gradient(circle,rgba(109,75,224,.22),rgba(109,75,224,0) 68%)}
+[data-tpl="soft"] .hero{border-radius:0 0 36px 36px}
+[data-tpl="soft"] .btn,[data-tpl="soft"] .cta a{border-radius:14px}
+[data-tpl="soft"] .cover,[data-tpl="soft"] .mini{border-radius:16px;border-left:0;box-shadow:0 10px 22px rgba(80,60,160,.22)}
+[data-tpl="soft"] .cover::before{display:none}
+[data-tpl="soft"] .panel{border-radius:18px}
+:root[data-tpl="note"]{--bg:#fffdf2;--panel:#fff;--ink:#26323f;--soft:#5b6b7b;--line:#b7c6d6;--accent:#2b6cb0;--on-accent:#fff;--hero:#ffe98a;--hero-ink:#26323f;--hero-soft:#4a4a2a;--lamp:#2b6cb0;--on-lamp:#fff;--ff:"Mali","Noto Sans Thai",Tahoma,cursive;color-scheme:light}
+[data-tpl="note"] body{background-image:repeating-linear-gradient(transparent,transparent 31px,#cfdcea 32px)}
+[data-tpl="note"] .hero::before{display:none}
+[data-tpl="note"] .hero{border-bottom:2px dashed #26323f}
+[data-tpl="note"] .shelf,[data-tpl="note"] .about{border-top-style:dashed}
+[data-tpl="note"] .books .mini:nth-child(odd){transform:rotate(-2deg)}
+[data-tpl="note"] .books .mini:nth-child(even){transform:rotate(1.5deg)}
+[data-tpl="note"] .books .mini:hover{transform:rotate(0) translateY(-6px)}
+.about{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 0;margin-top:18px}
+.about .cols div{padding:0 22px;border-left:2px solid var(--accent)}
+.about h3{margin:0 0 4px;font-size:1.05rem}
+.about .cols p{margin:0;color:var(--soft)}
+footer{background:var(--hero);color:#c9d0dd;padding:26px 22px;text-align:center;font-size:.9rem}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr}.fan .mini{width:84px}}
+.hint{color:var(--soft);border-left:3px solid var(--line);padding-left:16px;max-width:30em}
+.book{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:32px;align-items:start;animation:turn .6s ease both;transform-origin:left center}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(-28deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.book{animation:none}}
+.cover{position:relative;aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:22px 16px 16px 24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:6px 8px 0 rgba(0,0,0,.18)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:rgba(0,0,0,.28)}
+.cover::after{content:"";position:absolute;right:16px;top:0;width:22px;height:46px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.cover .t{font-weight:800;font-size:1.25rem;line-height:1.4;padding-right:30px}
+.cover .a{font-size:.85rem;opacity:.9}
+.info p{margin:0 0 14px}
+.info .meta{color:var(--soft);font-size:.95rem}
+.info .why{font-size:1.1rem;border-top:1px solid var(--line);padding-top:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{font:inherit;font-size:.98rem;border-radius:6px;padding:8px 20px;cursor:pointer;border:1px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{margin-top:56px;color:var(--soft);font-size:.85rem}
+.reader{max-width:var(--w,32em);animation:turn .6s ease both;transform-origin:left center}
+.reader h2{font-size:1.7rem;line-height:1.4;margin:0}
+.reader h3{font-size:1.1rem;margin:1.6em 0 0;color:var(--accent)}
+.reader h2{margin:0 0 6px}
+.reader .ch{font-weight:600;margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.reader p.tx{font-size:var(--fs,1.15rem);line-height:var(--lh,2.15);margin:0 0 1.1em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+button.tool{font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 14px;cursor:pointer}
+.shelf{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.shelf h2{font-size:1.3rem;margin:0 0 6px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:18px;margin:22px 0}
+button.mini{font:inherit;color:#fff;text-align:left;aspect-ratio:2/3;border:0;border-radius:2px 6px 6px 2px;padding:14px 10px 10px 16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:4px 5px 0 rgba(0,0,0,.18);border-left:8px solid rgba(0,0,0,.28);transition:transform .15s}
+button.mini:hover{transform:translateY(-6px)}
+button.mini b{font-size:.92rem;line-height:1.4}
+button.mini span{font-size:.72rem;opacity:.9}
+.reader .end{color:var(--soft);text-align:center;margin:36px 0 18px}
+@media (max-width:560px){.book{grid-template-columns:1fr}.cover{max-width:200px}}
+</style>
+</head>
+<body>
+<header class="top"><div><b>ห้องสมุดตามใจ</b><nav><a href="#mood">เลือกตามใจ</a><a href="#shelf-section">ชั้นหนังสือ</a><a href="#history">ประวัติการอ่าน</a><a href="#fav">เล่มโปรด</a><a href="#write">เขียนเอง</a><a href="#community">ชั้นรวม</a><a href="#about">เกี่ยวกับร้าน</a></nav></div></header>
+<section class="hero" id="home"><div class="in">
+  <div>
+    <h1>หนังสือสำหรับคืนนี้ของคุณ</h1>
+    <p>ร้านหนังสือที่ไม่ถามว่าอยากอ่านหมวดไหน แต่ถามว่าคุณมีเวลาเท่าไหร่ และใจตอนนี้เป็นยังไง</p>
+    <div class="cta"><a class="p" href="#mood">เลือกตามความรู้สึก</a><a class="s" href="#shelf-section">เดินดูชั้นหนังสือ</a></div>
+    <div class="tpls" id="tpls"></div>
+  </div>
+  <div class="fan" id="fan" aria-label="หนังสือแนะนำ"></div>
+</div></section>
+
+<main id="mood">
+  <h2 class="sec">เลือกตามเวลาและความรู้สึก</h2>
+  <p class="sub">ไม่ต้องเลือกจากหมวด แค่เล่าว่าคุณมีเวลาเท่าไหร่ และใจตอนนี้เป็นยังไง</p>
+
+  <p class="sentence" aria-live="polite">ฉันมีเวลา <span class="blank empty" id="bt">เลือกเวลา</span> และรู้สึก <span class="blank empty" id="bm">เลือกความรู้สึก</span></p>
+
+  <div class="group"><h2>เวลาที่มี</h2><div class="chips" id="times"></div></div>
+  <div class="group"><h2>ความรู้สึกตอนนี้</h2><div class="chips" id="moods"></div></div>
+
+  <section class="stage" id="stage" aria-live="polite">
+    <p class="hint">เลือกทั้งสองข้อด้านบน แล้วหนังสือหนึ่งเล่มจะถูกหยิบออกมาจากชั้นให้</p>
+  </section>
+
+  <section class="shelf" id="shelf-section">
+    <h2>หรือเดินดูชั้นหนังสือเองก็ได้</h2>
+    <p class="sub">ไม่ต้องตอบคำถามก่อน หยิบเล่มไหนมาอ่านก็ได้ ปรับขนาดตัวอักษรและโหมดสว่าง/มืดได้ตามสบาย และเราจะจำค่าที่คุณเลือกไว้ให้</p>
+    <div class="books" id="shelf"></div>
+    <button class="btn alt" type="button" id="rnd">สุ่มหยิบให้สักเล่ม</button>
+    <button class="btn alt" type="button" id="cvb">ตกแต่งปกหนังสือ</button>
+  </section>
+
+  <section class="hist" id="history">
+    <h2 class="sec">ประวัติการเข้าอ่าน</h2>
+    <p class="sub">เล่มที่คุณเปิดอ่านล่าสุดจะอยู่ตรงนี้ กดเพื่ออ่านต่อได้ทันที ข้อมูลเก็บไว้ในเครื่องของคุณเท่านั้น</p>
+    <div class="hlist" id="hlist"></div>
+    <button class="btn alt" type="button" id="hclear">ล้างประวัติ</button>
+  </section>
+
+  <section class="hist" id="fav">
+    <h2 class="sec">เล่มโปรดของฉัน</h2>
+    <p class="sub">กดหัวใจที่เล่มที่ชอบ แล้วจะมารวมกันตรงนี้ ต่างจากประวัติตรงที่คุณเลือกเก็บเอง</p>
+    <div class="hlist" id="favl"></div>
+  </section>
+
+  <section class="write" id="write">
+    <h2 class="sec">เขียนเล่มของคุณเอง</h2>
+    <p class="sub">พิมพ์หรือวางเนื้อเรื่องของคุณได้เลย เล่มจะขึ้นบนชั้นหนังสือและเปิดอ่านได้เหมือนเล่มอื่น ขึ้นบรรทัดใหม่เพื่อเริ่มย่อหน้า ขึ้นต้นด้วย # เพื่อทำหัวข้อย่อย และเก็บไว้ในเครื่องของคุณเท่านั้น</p>
+    <div class="wform">
+      <label>ชื่อเรื่อง<input id="wt" maxlength="60"></label>
+      <label>ชื่อบท<input id="wc" maxlength="60" placeholder="เช่น บทที่ 1"></label>
+      <label>นามปากกา (ไม่บังคับ แสดงบนชั้นรวม ถ้าส่งเรื่อง)<input id="wpn" maxlength="30"></label>
+      <label>เนื้อเรื่อง<textarea id="wb" rows="10"></textarea></label>
+      <div class="wrow">
+        <label>ความรู้สึกที่เข้ากับเรื่อง<select id="wm"></select></label>
+        <label>ใช้เวลาอ่าน<select id="wd"></select></label>
+      </div>
+      <div class="actions"><button class="btn main" id="ws" type="button">บันทึกเป็นเล่มบนชั้น</button><button class="btn alt" id="wx" type="button" hidden>ยกเลิกการแก้ไข</button></div>
+      <p class="wmsg" id="wmsg" aria-live="polite"></p>
+    </div>
+    <h2 class="sec" style="font-size:1.2rem;margin-top:24px">เล่มของฉัน</h2>
+    <div class="hlist" id="mine"></div>
+  </section>
+
+  <section class="hist" id="community">
+    <h2 class="sec">ชั้นรวมจากผู้อ่าน</h2>
+    <p class="sub">เรื่องที่ผู้อ่านเขียนและเจ้าของตรวจสอบแล้ว ทุกคนอ่านได้ อยากส่งเรื่องของตัวเอง เขียนในส่วน “เขียนเอง” แล้วกด “ส่งขึ้นชั้นรวม” ที่เล่มของคุณ รอเจ้าของอนุมัติก่อนเผยแพร่ ส่งได้เฉพาะเรื่องที่คุณเขียนเองหรือมีสิทธิ์เผยแพร่ ห้ามคัดลอกงานของผู้อื่น</p>
+    <div class="hlist" id="cshelf"></div>
+  </section>
+
+  <section class="hist review" id="review" hidden>
+    <h2 class="sec">ตรวจสอบเรื่องที่ส่งเข้ามา (เฉพาะเจ้าของ)</h2>
+    <p class="sub">เจ้าของเท่านั้นที่อ่านทุกเรื่องที่ส่งมาได้ แก้ไขเนื้อหา อนุมัติขึ้นชั้นรวม ถอดออก หรือลบ ได้จากที่นี่ เรื่องที่ยังไม่ผ่านจะไม่ปรากฏให้คนอื่นเห็น</p>
+    <button class="btn alt" id="rrf" type="button">รีเฟรชรายการ</button>
+    <div class="rlist" id="rlist"></div>
+    <h2 class="sec" style="font-size:1.2rem;margin-top:24px">รายงานจากผู้อ่าน</h2>
+    <div class="rlist" id="rplist"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="sec">ร้านนี้ทำงานยังไง</h2>
+    <div class="cols">
+      <div><h3>เลือกจากใจ ไม่ใช่จากหมวด</h3><p>บอกเวลาที่มีกับความรู้สึกตอนนี้ แล้วเราหยิบเล่มที่เข้ากันมาให้</p></div>
+      <div><h3>ลองอ่านก่อนตัดสินใจ</h3><p>ทุกเล่มเปิดอ่านบทแรกได้ทันที ไม่ต้องสมัครสมาชิก</p></div>
+      <div><h3>อ่านในแบบของคุณ</h3><p>ปรับขนาดตัวอักษร สลับโหมดสว่างหรือมืด และข้ามไปเล่มไหนก็ได้ตามใจ</p></div>
+    </div>
+  </section>
+
+  <section class="about" id="policy">
+    <h2 class="sec">ความเป็นส่วนตัวและข้อกำหนด</h2>
+    <details><summary>อ่านรายละเอียด</summary>
+      <p><b>ข้อมูลที่เก็บ</b> การตั้งค่า ประวัติการอ่าน เล่มโปรด ตำแหน่งที่อ่านค้าง เล่มที่คุณเขียน และรูปปกที่ใส่เอง เก็บไว้ในเบราว์เซอร์ของคุณ ถ้าล็อกอิน claude.ai ข้อมูลเหล่านี้จะซิงก์ไปยังบัญชีของคุณเองเพื่อใช้ข้ามอุปกรณ์ ซึ่งตั้งค่าให้เป็นส่วนตัวของแต่ละบัญชี</p>
+      <p><b>เรื่องที่ส่งขึ้นชั้นรวม</b> เจ้าของเว็บอ่านได้ทุกเรื่องที่ส่งมาก่อนอนุมัติ เรื่อง นามปากกา และรูปปกที่อนุมัติแล้วจะเปิดให้ทุกคนที่เข้าถึงหน้านี้เห็น ส่งได้เฉพาะเรื่องที่คุณเขียนเองหรือมีสิทธิ์เผยแพร่ เจ้าของมีสิทธิ์แก้ไข ไม่อนุมัติ หรือถอดเรื่องออกได้ทุกเมื่อ</p>
+      <p><b>การรายงาน</b> ผู้อ่านรายงานเรื่องที่ไม่เหมาะสม ละเมิดลิขสิทธิ์ หรือเปิดเผยข้อมูลส่วนบุคคลได้ รายงานเห็นเฉพาะเจ้าของ</p>
+      <p><b>ลบข้อมูลของคุณ</b> ปุ่มด้านล่างลบข้อมูลในเครื่องนี้ ข้อมูลบนบัญชี และเรื่องที่คุณส่งไว้ทั้งหมด ยกเว้นสำเนาที่อนุมัติขึ้นชั้นรวมแล้ว ซึ่งต้องแจ้งเจ้าของให้ถอดออกผ่านช่องทางที่ได้รับลิงก์นี้มา</p>
+      <p class="note">ข้อความนี้เป็นร่างทั่วไปเพื่อให้ผู้ใช้เข้าใจการทำงานของเว็บ ไม่ใช่คำแนะนำทางกฎหมาย เจ้าของควรให้ผู้เชี่ยวชาญตรวจก่อนเปิดใช้จริง</p>
+    </details>
+    <div class="actions" style="margin-top:12px"><button class="btn alt" id="wipe" type="button">ลบข้อมูลของฉันทั้งหมด</button></div>
+  </section>
+
+  <p class="note">หนังสือ นักเขียน และเนื้อหาบทแรกทุกเล่มบนชั้นหลักเขียนขึ้นใหม่เพื่อสาธิตแนวคิด ไม่ได้อ้างอิงงานของใคร ส่วนเรื่องในชั้นรวมเป็นของผู้เขียนที่ส่งเข้ามา</p>
+</main>
+<footer>ห้องสมุดตามใจ · เรื่องบนชั้นหลักเป็นข้อมูลตัวอย่างที่สมมติขึ้น เรื่องในชั้นรวมเป็นของผู้เขียนแต่ละคน · <a href="#policy" style="color:inherit">ความเป็นส่วนตัวและข้อกำหนด</a></footer>
+
+<script>
+const TIMES=[["s10","10 นาที"],["s20","20 นาที"],["h1","1 ชั่วโมง"],["night","ทั้งคืน"]];
+const MOODS=[["sleepless","ตีสองนอนไม่หลับ"],["cry","อยากร้องไห้แบบสบายใจ"],["tired","เหนื่อยจนไม่อยากคิด"],["laugh","อยากหัวเราะ"],["glow","ใจฟูเบาๆ"],["lonely","เหงานิดหน่อย"]];
+const TL={s10:"อ่านจบได้ในราว 10 นาที",s20:"อ่านจบได้ในราว 20 นาที",h1:"ใช้เวลาอ่านราว 1 ชั่วโมง",night:"เล่มที่อ่านรวดเดียวจนจบทั้งคืน"};
+const B=[
+["จดหมายถึงคนที่ยังไม่ได้ส่ง","นิรชา วงศ์ลือ","cry","s20","เรื่องสั้นสี่เรื่องของจดหมายที่เขียนเสร็จแล้วแต่ไม่เคยถึงมือใคร","ร้องไห้ได้เบาๆ และตื่นมาพร้อมความโล่ง เหมาะกับคนที่มีเรื่องค้างอยู่ในใจ"],
+["สถานีที่ไม่มีใครลง","ปกรณ์ ธารทอง","lonely","s20","ผู้โดยสารคนเดียวบนขบวนรถไฟที่จอดทุกสถานีแต่ไม่มีใครขึ้นลง","เรื่องของความเงียบที่อบอุ่นกว่าที่คิด ไม่พยายามปลอบแต่อยู่เป็นเพื่อน"],
+["ร้านซ่อมนาฬิกาตีสอง","วรเมธ สายหมอก","sleepless","night","ร้านเล็กๆ เปิดเฉพาะตอนตีสอง ลูกค้าทุกคนมาซ่อมเวลาที่หายไป","จังหวะเรื่องช้าพอให้ใจสงบ และชวนให้พลิกหน้าต่อโดยไม่รู้ตัว"],
+["วิธีทำให้แมวเข้าใจฟิสิกส์","ชลิตา พุ่มเทียน","laugh","s10","บทสนทนาระหว่างคนกับแมวที่ไม่ยอมรับแรงโน้มถ่วง","สั้น ฮา และอ่านจบก่อนกาแฟเย็น"],
+["ฤดูร้อนที่ยาวกว่าปกติ","อรัญ ศรีทะเล","glow","h1","เด็กสามคนกับวันหยุดที่ไม่ยอมจบ","อ่านแล้วนึกถึงกลิ่นแดดและน้ำแข็งใส ใจจะฟูขึ้นทีละหน้า"],
+["คู่มือคนไม่อยากตื่น","พิมพ์ชนก ดวงแก้ว","tired","s10","คำแนะนำสั้นๆ สำหรับเช้าวันที่ร่างกายยังไม่พร้อม","ไม่ต้องใช้สมอง เปิดหน้าไหนก็อ่านได้ และไม่ตัดสินคุณเลย"],
+["ห้องเช่าเลขที่ 7","ธีรวัฒน์ แก้วกล้า","lonely","night","คนแปลกหน้าเจ็ดคนในอาคารเดียวกัน ที่ค่อยๆ รู้จักกันผ่านผนังบางๆ","เหมาะกับคืนที่เงียบเกินไป เพราะเรื่องนี้เต็มไปด้วยเสียงของคนอื่น"],
+["น้ำชาเย็นแล้ว","สุภัค ลำภู","cry","h1","สองพี่น้องกลับมานั่งดื่มชาที่บ้านเก่าเป็นครั้งสุดท้าย","ร้องไห้แบบที่จบแล้วรู้สึกดี พร้อมกับอยากโทรหาใครสักคน"],
+["บันทึกของคนเฝ้าประภาคาร","ภูมินทร์ ใจนที","sleepless","h1","บันทึกรายวันของคนที่ดูแลแสงไฟให้เรือที่ไม่เคยเห็นหน้า","เสียงคลื่นในตัวหนังสือช่วยให้ใจช้าลง เหมาะก่อนนอน"],
+["สูตรอาหารของคนที่จากไป","มนัสนันท์ รัตนวงศ์","cry","night","ลูกสาวทำอาหารตามสมุดสูตรของแม่ ทีละจานตลอดหนึ่งคืน","เศร้าอย่างอ่อนโยน และจบด้วยความหิวที่ดี"],
+["สามบรรทัดต่อวัน","เอกลักษณ์ นาคสุข","tired","s20","ไดอารี่ที่เจ้าของเขียนแค่วันละสามบรรทัดตลอดหนึ่งปี","อ่านเท่าไหร่ก็วางได้ ไม่ติดค้าง เหมาะกับสมองที่หมดแรง"],
+["ผู้โดยสารคนสุดท้ายของรถเมล์สาย 99","กานต์ธิดา ปลายฟ้า","laugh","s20","เรื่องวุ่นๆ ของคนบนรถเมล์ที่ไม่มีวันถึงป้ายสุดท้าย","ขำแบบที่ต้องกลั้นไม่ให้คนข้างๆ ได้ยิน"],
+["สวนหลังบ้านของยายแก้ว","ศุภรัตน์ ดอกหญ้า","glow","s10","ยายกับหลานและต้นมะลิที่ออกดอกผิดเวลา","เล่มเล็กที่อ่านจบแล้วยิ้มเอง"],
+["ดาวหางผ่านทุกเจ็ดสิบหกปี","ณัฐพล ฟ้าใส","glow","night","คนสองรุ่นรอดูดาวหางดวงเดียวกันคนละช่วงชีวิต","อ่านแล้วรู้สึกว่าโลกกว้างและใจดี ไม่รีบ ไม่ตื่นเต้นเกินไป"],
+["เมืองที่หลับก่อนเรา","ไอริน มณีรัตน์","sleepless","s10","บทกึ่งกวีที่บรรยายเมืองทีละหลังคาเมื่อไฟดับลง","สั้นพอที่จะไม่ทำให้ตาสว่าง และช้าพอจะเริ่มง่วง"],
+["เพื่อนร่วมห้องในหัวผม","ธนวัฒน์ ลิ้มสกุล","laugh","h1","ผู้ชายคนหนึ่งเถียงกับเสียงในหัวเรื่องจะกินอะไรเที่ยงนี้","ตลกเกินคาด และแอบจริงจังตอนท้าย"],
+["ที่นั่งริมหน้าต่างขบวนสุดท้าย","พิชญา ลมเย็น","lonely","s10","ภาพวิวสิบภาพจากหน้าต่างรถไฟ กับความคิดสั้นๆ ใต้แต่ละภาพ","เหงาแบบที่มีวิวสวยให้มอง"],
+["วันหยุดที่ไม่ต้องทำอะไร","สิริกร บุญเรือง","tired","h1","หนึ่งวันของคนที่ตัดสินใจไม่ทำอะไรเลย แล้วพบว่ายากกว่าที่คิด","ได้อนุญาตให้พักแบบเต็มที่ ผ่านตัวละครที่พักไม่เป็น"]
+];
+let time=null,mood=null,pick=0;
+const CH={
+0:["จดหมายฉบับที่หนึ่ง: ถึงพี่ภพ",["พี่ภพ","วันนี้ฉันเดินผ่านร้านก๋วยเตี๋ยวหน้าปากซอยที่พี่ชอบ ป้าเจ้าของร้านยังจำฉันได้ เธอถามว่า ‘วันนี้มาคนเดียวเหรอลูก’ ฉันยิ้มแล้วตอบว่าใช่ ทั้งที่คอตีบไปหมด","ฉันนั่งโต๊ะเดิม สั่งชามเดิม ใส่น้ำตาลสองช้อนเหมือนที่พี่เคยทำจนฉันบ่นว่าหวานเกินไป วันนี้ฉันใส่สองช้อนเหมือนกัน และพบว่ามันไม่ได้หวานเกินไปเลย","ฉันเขียนจดหมายถึงพี่มาสามปีแล้ว ฉบับแรกยาวเจ็ดหน้า ด่าพี่ทุกบรรทัด ฉบับนี้สั้นลงมาก เพราะสิ่งที่อยากบอกเหลือแค่ประโยคเดียว","ขอบคุณที่ทำให้ฉันรู้ว่า ของหวานเกินไปก็อร่อยได้","ฉันยังไม่รู้จะส่งไปที่ไหน เลยพับใส่กระเป๋าไว้ก่อน เผื่อวันหนึ่งฉันจะหาทางไปให้ได้"]],
+1:["บทที่ 1: ขบวน 7:42",["รถไฟขบวน 7:42 ออกจากต้นทางโดยมีผู้โดยสารหนึ่งคน คือคุณมาลี อายุหกสิบสอง ถือกระเป๋าผ้าใบเดียวกับกล่องข้าวเหนียวหมูปิ้งที่ยังอุ่นอยู่","ตู้ทั้งแปดตู้โล่งหมด เธอเลือกที่นั่งริมหน้าต่างตู้กลาง เพราะสามีเคยบอกว่าตู้กลางสั่นน้อยที่สุด","สถานีแรกผ่านไป ประตูเปิดตามเวลา เสียงประกาศดังตามเวลา แต่ไม่มีใครขึ้น ไม่มีใครลง นายสถานีโบกธงให้รถไฟทั้งที่รู้ว่าไม่มีอะไรต้องส่ง","‘เขาคงเหงาพอๆ กับเรา’ มาลีคิด แล้วยกมือโบกตอบผ่านกระจก นายสถานีชะงัก ก่อนจะยิ้มและโบกกลับมาอย่างจริงจัง","นั่นคือบทสนทนาแรกของวันนี้ และยังมีอีกสิบเอ็ดสถานีข้างหน้า"]],
+2:["บทที่ 1: ไฟดวงเหลือง",["ร้านนี้ไม่มีป้ายชื่อ มีแต่ไฟสีเหลืองดวงเล็กที่สว่างขึ้นตอนตีสองเป๊ะ ถ้าคุณมองเห็นมัน แปลว่าคุณมีเวลาบางส่วนที่หายไป","ลุงเกื้อนั่งอยู่หลังเคาน์เตอร์เหมือนทุกคืน ใส่แว่นขยายข้างเดียว มือถือไขควงเล็กจนแทบมองไม่เห็น เขาไม่ถามว่าคุณมาทำไม แค่ชี้ไปที่ถาดไม้แล้วบอกว่า ‘วางไว้ตรงนั้นเลย’","คืนนี้ผู้หญิงคนหนึ่งวางนาฬิกาข้อมือเรือนเก่าลงในถาด เข็มของมันหยุดอยู่ที่สิบเอ็ดนาฬิกาสิบห้านาที เมื่อสี่ปีก่อน","‘ซ่อมได้ไหมคะ’","‘ซ่อมได้’ ลุงเกื้อตอบโดยไม่เงยหน้า ‘แต่ต้องใช้เวลา และเวลาที่ใช้ซ่อม จะเอามาจากคืนนี้ของคุณนะ’","เธอนั่งลงบนเก้าอี้ตัวเดียวในร้าน ฟังเสียงเข็มเล็กๆ ที่เริ่มเดินช้าๆ แล้วพบว่าเป็นครั้งแรกในรอบหลายเดือน ที่เธอไม่รีบนอน"]],
+3:["บทที่ 1: แรงโน้มถ่วง",["ฉันเริ่มบทเรียนด้วยการวางแก้วน้ำไว้ที่ขอบโต๊ะ แล้วอธิบายให้ส้มโอ แมวสีส้มของฉัน ฟังว่าวัตถุทุกอย่างถูกดึงเข้าหาพื้นโลกด้วยแรงที่คงที่","ส้มโอมองแก้ว มองฉัน แล้วเอาอุ้งเท้าเขี่ยแก้วตกพื้นอย่างสงบ","‘ใช่ นั่นคือแรงโน้มถ่วง’ ฉันพูด ‘คุณเพิ่งพิสูจน์มันได้’","เธอเหลือบมองเศษแก้วด้วยสีหน้าของนักวิทยาศาสตร์ที่ผลการทดลองไม่ได้ทำให้แปลกใจ แล้วเดินไปที่ชามข้าว จ้องหน้าฉันอย่างตั้งใจ","นี่คือความเข้าใจผิดข้อแรกของมนุษย์ แมวไม่ได้ไม่เชื่อกฎของจักรวาล เธอแค่คิดว่ามันมีข้อยกเว้นสำหรับคนที่ให้อาหารช้า"]],
+5:["ข้อแนะนำสี่ข้อแรก",["#ข้อ 1: คุณยังไม่ต้องลุก","เสียงปลุกดังแล้ว คุณได้ยินแล้ว เท่านี้ก็นับว่าตื่นไปครึ่งหนึ่ง ส่วนอีกครึ่งไม่ต้องรีบ","#ข้อ 2: ขยับนิ้วเท้าก่อน","ไม่ต้องลุก ไม่ต้องคิดถึงเรื่องของวันนี้ แค่ขยับนิ้วเท้าสองสามที ร่างกายจะเข้าใจเองว่าใกล้ถึงเวลาแล้ว","#ข้อ 3: เรื่องที่รอคุณอยู่ ไม่หนีไปไหน","อีเมลยังอยู่ กองผ้ายังอยู่ ทุกอย่างรอคุณอย่างสุภาพมาก ให้เวลาตัวเองอีกห้านาที","#ข้อ 4: ถ้าลุกไม่ไหว ให้ลองนั่ง","นั่งแล้วยังไม่ไหว ให้ลองดื่มน้ำ ดื่มน้ำแล้วยังไม่ไหว ให้บอกตัวเองว่าวันนี้ทำเท่าที่ไหวก็พอ นั่นเพียงพอแล้วจริงๆ"]],
+12:["บทที่ 1: มะลิผิดฤดู",["ต้นมะลิหลังบ้านยายแก้วออกดอกตอนเดือนมกราคม ทั้งที่มันควรออกตอนหน้าร้อน","‘มันสับสนน่ะ’ ยายว่า พลางรดน้ำทีละกอบ ‘แต่ยายไม่เคยบอกมันว่าผิดหรอก’","ฉันยืนมองกลีบสีขาวที่เปิดออกในอากาศหนาว ผึ้งสองสามตัวบินวนอย่างงงๆ แต่ก็ยังลงเกาะดอกไม้อยู่ดี","‘คนเราก็เหมือนกัน’ ยายพูดต่อ ‘บางคนบานช้า บางคนบานผิดฤดู แต่กลิ่นก็หอมเท่ากัน’","เช้านั้นยายเด็ดดอกมะลิมาร้อยเป็นพวงเล็กๆ แขวนไว้ที่กระจกมองหลังรถของฉัน ตลอดทางไปทำงาน ฉันได้กลิ่นหอมจนลืมเรื่องที่กังวลมาทั้งสัปดาห์"]]
+};
+Object.assign(CH,{
+6:["บทที่ 1: ผนังบางๆ",["อาคารนี้มีห้องเช่าเจ็ดห้อง และผนังบางพอที่เจ็ดชีวิตจะรู้จักกันโดยไม่เคยทักทาย","ห้อง 1 ไอเบาๆ ทุกเช้าห้าโมง ห้อง 2 เปิดวิทยุเพลงเก่า ห้อง 3 มีเสียงรองเท้าส้นสูงที่ไม่เคยกลับก่อนเที่ยงคืน","ส่วนห้อง 7 ซึ่งเป็นห้องของฉัน เงียบที่สุด เงียบจนบางคืนฉันต้องไอเองให้ใครสักคนรู้ว่ามีคนอยู่","คืนนี้มีคนเคาะผนังสามที ฉันนิ่งไปนาน แล้วเคาะตอบสองที เสียงหัวเราะแผ่วๆ ดังมาจากอีกฝั่ง นั่นคือบทสนทนาแรกของเรา"]],
+7:["บทที่ 1: กาน้ำชาใบเก่า",["บ้านหลังเก่ายังมีกลิ่นใบชาแห้งปนฝุ่น พี่ใหญ่ไขกุญแจ ส่วนฉันถือกาน้ำชาลายดอกที่แม่ใช้ทุกเช้า","‘ขายบ้านแล้วนะ’ พี่พูดโดยไม่หันมา ‘ฉันรู้’ ฉันตอบ ทั้งที่ยังไม่ได้ซ้อมว่าจะรู้สึกยังไง","เราต้มน้ำ ชงชาสองถ้วย นั่งที่โต๊ะไม้ที่เคยเถียงกันว่าใครได้เก้าอี้ริมหน้าต่าง คราวนี้ไม่มีใครแย่ง","ชาเย็นเร็วกว่าที่คิด เหมือนทุกอย่างในบ้านนี้ แต่ไม่มีใครลุกไปเทมันทิ้ง"]],
+8:["บันทึกวันที่ 1",["วันนี้ฉันขึ้นไปดูแลแสงเป็นวันแรก ไม่มีเรือผ่านเลย ทะเลเรียบเหมือนผ้าปูที่นอนที่ยังไม่มีใครนอน","ฉันนับคลื่นทีละลูก ถึงร้อยยี่สิบเอ็ดก็เลิกนับ เพราะเสียงของมันนับตัวเองได้ดีกว่าฉัน","ไฟหมุนครบรอบทุกสิบวินาที ฉันจดไว้ทุกรอบ จนรู้ว่าแสงนี้ไม่ได้ส่องให้เรือเท่านั้น แต่ทำให้ใจฉันช้าลงด้วย","คืนนี้ความง่วงอาจมาถึงช้าหน่อย ไม่เป็นไร ฉันมีเวลาทั้งคืน"]],
+10:["มกราคม",["#1 ม.ค.","ตื่นสาย กินข้าวต้ม ไม่ได้ตั้งเป้าหมายอะไรเลย ซึ่งเป็นเป้าหมายที่ทำสำเร็จ","#2 ม.ค.","กลับไปทำงาน มีประชุมหนึ่งอันที่ควรเป็นอีเมล ซื้อกล้วยหอมกลับบ้านเพราะราคาดี","#3 ม.ค.","ฝนตก นั่งมองหยดน้ำไหลลงกระจกรถเมล์ได้สิบนาที สมองว่างดี","#4 ม.ค.","เหนื่อย เขียนแค่นี้พอ","#5 ม.ค.","เมื่อวานเขียนสั้นไป วันนี้เลยจะเขียนว่า ไม่เป็นไร ทุกอย่างเดินต่อได้"]],
+11:["ป้ายที่ 1: ขึ้นรถ",["รถเมล์สาย 99 ออกจากอู่ตอนหกโมงเช้า คนขับชื่อพี่หมวย ประกาศว่า ‘ปลายทางคือป้ายสุดท้าย’ ซึ่งไม่มีใครเห็นมันมาสามสิบปีแล้ว","ผู้โดยสารคนแรกคือลุงสุรินทร์ ถือไก่ชนในกรง ‘ห้ามนำสัตว์ขึ้นรถครับ’ กระเป๋ารถเมล์ท้วง ‘นี่ไม่ใช่สัตว์ครับ นี่คือสมาชิกครอบครัว’","ถัดมาคือนักศึกษาที่หลับตั้งแต่ก้าวแรก ป้าขายพวงมาลัยที่ถามทุกคนว่ากินข้าวหรือยัง และผู้ชายใส่สูทที่ยืนตัวเกร็งเพราะรู้ว่าสายแล้วแต่ไม่กล้าบอกใคร","รถเลี้ยวซ้ายครั้งแรก ไก่ขัน และวันนี้ก็เริ่มต้นอย่างเป็นทางการ"]],
+13:["รอบแรก: พ.ศ. 2529",["ปู่ชัยพาฉันขึ้นดาดฟ้าตอนตีสี่ ห่มผ้าสองผืน หิ้วกาน้ำร้อนและกล้องส่องทางไกลที่เลนส์เป็นฝ้า","‘ดูตรงนั้นนะ’ ปู่ชี้ ‘ที่เป็นเหมือนรอยขีดจางๆ’ ฉันเห็นอะไรบางอย่าง หรืออาจแค่อยากเห็น","‘มันจะกลับมาอีกตอนปู่ไม่อยู่แล้ว’ ปู่ว่า ‘ตอนนั้นหลานต้องพาลูกของหลานมาดูแทนปู่นะ’","ฉันสัญญาไป โดยไม่รู้เลยว่าต้องรอนานแค่ไหน แต่คืนนั้นฟ้ากว้างกว่าตัวเลขใดๆ ที่ฉันเคยเรียนมา"]]
+});
+function read(i){
+  logRead(i);CURI=i;const b=B[i],c=CH[i],st=$("stage");
+  st.innerHTML="";
+  const r=document.createElement("article");r.className="reader";
+  const add=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;r.append(e);};
+  r.append(bar());
+  add("h2","",b[0]);add("p","ch",c[0]);
+  c[1].forEach(t=>t[0]==="#"?add("h3","",t.slice(1)):add("p","tx",t));
+  add("p","end","จบบทแรก");
+  const ac=document.createElement("div");ac.className="actions";
+  const back=document.createElement("button");back.className="btn main";back.type="button";back.textContent="กลับไปที่เล่มแนะนำ";
+  back.onclick=()=>{render();st.scrollIntoView({behavior:"smooth"});};
+  const keys=Object.keys(CH).map(Number).sort((p,q)=>p-q);
+  const nx=keys[(keys.indexOf(i)+1)%keys.length];
+  const nb=document.createElement("button");nb.className="btn alt";nb.type="button";nb.textContent="เล่มถัดไปบนชั้น";
+  nb.onclick=()=>read(nx);
+  const rb=document.createElement("button");rb.className="btn alt";rb.type="button";rb.textContent="สุ่มเล่มอื่น";
+  rb.onclick=()=>read(keys[Math.floor(Math.random()*keys.length)]);
+  const cb=document.createElement("button");cb.className="btn alt";cb.type="button";cb.textContent="ใส่ปกเล่มนี้";
+  cb.onclick=()=>{sel.value=i;sel.onchange();pp.hidden=false;cvHead.scrollIntoView({block:"start"});};
+  ac.append(back,nb,rb,favBtn(i));if([...sel.options].some(o=>+o.value===i))ac.append(cb);r.append(ac);
+  if(SREV[i]&&DB&&ME)r.append(reportUI(i));
+  const rp=POS[i],resume=rp>0.03&&rp<0.97;
+  if(resume){
+    const nt=document.createElement("p");nt.className="hint";nt.textContent="ต่อจากที่อ่านค้างไว้ราว "+Math.round(rp*100)+"% ";
+    const rs=document.createElement("button");rs.type="button";rs.className="tool";rs.textContent="เริ่มอ่านจากต้น";
+    rs.onclick=()=>{delete POS[i];store("pos",POS);nt.remove();r.scrollIntoView({behavior:"smooth"});};
+    nt.append(rs);r.insertBefore(nt,r.children[1]);
+  }
+  st.append(r);
+  if(resume)setTimeout(()=>{if(CURI===i)scrollTo({top:r.getBoundingClientRect().top+scrollY+rp*r.offsetHeight-innerHeight*0.35,behavior:"smooth"});},550);
+  else st.scrollIntoView({behavior:"smooth"});
+}
+const $=id=>document.getElementById(id);
+function chips(el,list,set){
+  list.forEach(([k,l])=>{
+    const b=document.createElement("button");
+    b.className="chip";b.type="button";b.textContent=l;b.setAttribute("aria-pressed","false");b.dataset.k=k;
+    b.onclick=()=>{set(k,l);[...el.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick=0;render();};
+    el.appendChild(b);
+  });
+}
+chips($("times"),TIMES,(k,l)=>{time=k;$("bt").textContent=l;$("bt").classList.remove("empty");});
+chips($("moods"),MOODS,(k,l)=>{mood=k;$("bm").textContent=l;$("bm").classList.remove("empty");});
+function matches(){
+  return Object.keys(CH).map(Number).map(i=>({b:B[i],i,s:(B[i][2]===mood?2:0)+(B[i][3]===time?1:0)})).filter(x=>x.s>0).sort((a,c)=>c.s-a.s||a.i-c.i);
+}
+function render(){
+  const st=$("stage");
+  if(!time||!mood)return;
+  const m=matches();
+  if(!m.length){st.innerHTML="";const e=document.createElement("p");e.className="hint";e.textContent="ยังไม่มีเล่มที่เข้ากับตัวเลือกนี้ ลองเลือกใหม่อีกแบบ";st.append(e);return;}
+  const x=m[pick%m.length];const b=x.b;
+  const hue=(x.i*47+190)%360;
+  const exact=b[2]===mood&&b[3]===time;
+  st.innerHTML="";
+  const w=document.createElement("div");w.className="book";
+  const cv=document.createElement("div");cv.className="cover";
+  cv.style.background=`linear-gradient(160deg,hsl(${hue} 38% 30%),hsl(${(hue+40)%360} 45% 18%))`;
+  const t=document.createElement("div");t.className="t";t.textContent=b[0];
+  cv.dataset.ci=x.i;cv.append(t);
+  const info=document.createElement("div");info.className="info";
+  const p1=document.createElement("p");p1.textContent=b[4];
+  const p2=document.createElement("p");p2.className="meta";
+  p2.textContent=exact?TL[b[3]]:b[2]===mood?`${TL[b[3]]} (ไม่ตรงเวลาที่คุณมีเป๊ะ แต่เข้ากับความรู้สึกที่สุด)`:`${TL[b[3]]} (เข้ากับเวลาที่คุณมี แต่ความรู้สึกต่างออกไปเล็กน้อย)`;
+  const p3=document.createElement("p");p3.className="why";p3.textContent=b[5];
+  const ac=document.createElement("div");ac.className="actions";
+  const open=document.createElement("button");open.className="btn main";open.type="button";open.textContent="อ่านตัวอย่างบทแรก";
+  open.onclick=()=>read(x.i);
+  const nxt=document.createElement("button");nxt.className="btn alt";nxt.type="button";nxt.textContent="ขอเล่มอื่น";
+  nxt.onclick=()=>{pick++;render();};
+  ac.append(open);if(m.length>1)ac.append(nxt);ac.append(favBtn(x.i));
+  info.append(p1,p2,p3,ac);
+  w.append(cv,info);st.append(w);paint();
+}
+let fs=1.15,th=null;
+try{fs=parseFloat(localStorage.getItem("fs"))||1.15;th=localStorage.getItem("th");}catch(e){}
+function apply(){
+  document.documentElement.style.setProperty("--fs",fs+"rem");
+  if(th)document.documentElement.setAttribute("data-theme",th);
+  try{localStorage.setItem("fs",fs);if(th)localStorage.setItem("th",th);}catch(e){}
+}
+function bar(){
+  const d=document.createElement("div");d.className="bar";
+  const mk=(t,f,label)=>{const x=document.createElement("button");x.className="tool";x.type="button";x.textContent=t;x.setAttribute("aria-label",label);x.onclick=f;d.append(x);};
+  mk("ก−",()=>{fs=Math.max(.9,fs-.1);apply();},"ลดขนาดตัวอักษร");
+  mk("ก+",()=>{fs=Math.min(1.8,fs+.1);apply();},"เพิ่มขนาดตัวอักษร");
+  mk("สว่าง / มืด",()=>{const dark=th?th==="dark":matchMedia("(prefers-color-scheme: dark)").matches;th=dark?"light":"dark";apply();},"สลับโหมดสว่างหรือมืด");
+  return d;
+}
+const shelf=$("shelf"),ks=Object.keys(CH).map(Number).sort((p,q)=>p-q);
+ks.forEach(i=>{
+  const m=document.createElement("button");m.className="mini";m.type="button";
+  const h=(i*47+190)%360;
+  m.style.background=`linear-gradient(160deg,hsl(${h} 38% 30%),hsl(${(h+40)%360} 45% 18%))`;
+  const t=document.createElement("b");t.textContent=B[i][0];
+  m.dataset.ci=i;m.append(t);m.onclick=()=>read(i);shelf.append(m);
+});
+$("rnd").onclick=()=>read(ks[Math.floor(Math.random()*ks.length)]);
+[[2,-14,18],[0,-7,6],[12,0,0],[3,7,6],[13,14,18]].forEach(([i,r,y])=>{
+  const m=document.createElement("button");m.className="mini";m.type="button";
+  const h=(i*47+190)%360;
+  m.style.cssText=`background:linear-gradient(160deg,hsl(${h} 38% 30%),hsl(${(h+40)%360} 45% 18%));--r:${r}deg;--y:${y}px`;
+  const t=document.createElement("b");t.textContent=B[i][0];
+  m.dataset.ci=i;m.append(t);m.onclick=()=>read(i);$("fan").append(m);
+});
+let DB=null,ME=null,OWN=false,SH={},MYSUB={},SIDX={},SREV={},SCV={};
+let FAV=[],POS={},CURI=null,LASTALL=[],LASTREP=[],REPN=0,PENN=0;
+try{FAV=JSON.parse(localStorage.getItem("fav")||"[]");POS=JSON.parse(localStorage.getItem("pos")||"{}");}catch(e){}
+let COV={};try{COV=JSON.parse(localStorage.getItem("covers")||"{}");}catch(e){}
+const DEF={tpl:"night",pal:null,cp:"grad",ct:"story",cy:null,cc:null,cf:null,ca:"left",cr:true,theme:null,ff:null,fs:1.15,lh:2.15,w:32,ac:null};
+let S={...DEF};
+try{Object.assign(S,JSON.parse(localStorage.getItem("pref")||"{}"));}catch(e){}
+const pp=document.createElement("div");pp.className="panel";pp.hidden=true;pp.setAttribute("role","dialog");pp.setAttribute("aria-label","ปรับแต่งหน้าเว็บ");
+const ctl=[];
+function sync(){ctl.forEach(f=>f());}
+function row(l,n){const d=document.createElement("div");d.className="prow";const s=document.createElement("span");s.textContent=l;d.append(s,n);pp.append(d);}
+function chipset(opts,key){
+  const w=document.createElement("div");w.className="chips";
+  opts.forEach(([l,v,c])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b._v=v;
+    if(c)b.style.borderLeft="10px solid "+c;
+    b.onclick=()=>{S[key]=v;apply();};w.append(b);});
+  ctl.push(()=>[...w.children].forEach(b=>b.setAttribute("aria-pressed",JSON.stringify(b._v)===JSON.stringify(S[key]))));
+  return w;
+}
+function slider(key,min,max,step){
+  const i=document.createElement("input");i.type="range";i.min=min;i.max=max;i.step=step;
+  i.oninput=()=>{S[key]=+i.value;apply();};ctl.push(()=>{i.value=S[key];});return i;
+}
+function apply(){
+  const r=document.documentElement;
+  r.style.setProperty("--fs",S.fs+"rem");r.style.setProperty("--lh",S.lh);r.style.setProperty("--w",S.w+"em");
+  if(S.ff)r.style.setProperty("--ff",S.ff==="sans"?'"Noto Sans Thai",Tahoma,sans-serif':'"Noto Serif Thai",Georgia,Tahoma,serif');else r.style.removeProperty("--ff");
+  r.setAttribute("data-tpl",S.tpl);
+  if(S.theme&&S.tpl==="night")r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");
+  pp.querySelectorAll(".prow")[2].hidden=S.tpl!=="night"||!!S.pal;
+  if(S.ac){r.style.setProperty("--accent",S.ac[0]);r.style.setProperty("--on-accent",S.ac[1]);}
+  else{r.style.removeProperty("--accent");r.style.removeProperty("--on-accent");}
+  const V=["--bg","--panel","--ink","--soft","--line","--accent","--on-accent","--hero","--hero-ink","--hero-soft","--lamp","--on-lamp"];
+  const P=PALS.find(p=>p[1]===S.pal);
+  if(P){const c=P[3].split(" ");V.forEach((k,i)=>{if(!(S.ac&&(i===5||i===6)))r.style.setProperty(k,"#"+c[i]);});r.style.colorScheme=c[12]?"dark":"light";}
+  else{V.forEach((k,i)=>{if(!(S.ac&&(i===5||i===6)))r.style.removeProperty(k);});r.style.removeProperty("color-scheme");}
+  const CRS={sq:"0px",rd:"10px",bb:"22px"};
+  if(S.cc){r.style.setProperty("--cr",CRS[S.cc]);r.setAttribute("data-cr","1");}else{r.style.removeProperty("--cr");r.removeAttribute("data-cr");}
+  if(S.cf)r.style.setProperty("--cf",S.cf==="hand"?'"Mali","Noto Sans Thai",cursive':'"Noto Sans Thai",Tahoma,sans-serif');else r.style.removeProperty("--cf");
+  r.style.setProperty("--ca",S.ca);
+  if(S.cr)r.removeAttribute("data-nr");else r.setAttribute("data-nr","1");
+  paint();
+  store("pref",S);
+  sync();
+}
+function bar(){
+  const d=document.createElement("div");d.className="bar";
+  const x=document.createElement("button");x.className="tool";x.type="button";x.textContent="ปรับแต่งการอ่าน";x.onclick=()=>{pp.hidden=false;};
+  d.append(x);return d;
+}
+const hd=document.createElement("h2");hd.className="sec";hd.style.fontSize="1.2rem";hd.textContent="ปรับแต่งตามใจ";pp.append(hd);
+const TPL=[["ห้องสมุดยามค่ำ","night","#172033"],["นิตยสาร","mag","#d62828"],["พาสเทลนุ่ม","soft","#6d4be0"],["สมุดจดมือ","note","#2b6cb0"]];
+const PALS=[
+["ทะเลลึก","ocean","0b7a9b","e4f1f4 f2fafb 0f2c3a 4a6b78 b5d3da 0b7a9b ffffff 0f3b4f eaf7fa b9dbe4 5ed0e6 062530"],
+["ป่าฝน","forest","2f7d3b","e6efe4 f3f8f1 1b2e20 55705a bdd2bb 2f7d3b ffffff 1f4a2b eef6ec bcd8c1 a7e08a 12270a"],
+["พระอาทิตย์ตก","sunset","d9480f","fbe9e0 fff4ee 3a1d1d 7d5a52 efc9bb d9480f ffffff 8a2f2f fff0e8 f2c4b4 ffb347 3a1400"],
+["ลาเวนเดอร์","lavender","7048e8","eee9fa f8f5ff 2b2350 6b638f d3c9ef 7048e8 ffffff 3b2d7a f2eeff cfc6f2 c4b0ff 1d1445"],
+["ชมพูกลีบบัว","rose","d6336c","fde8ee fff3f6 3b1a26 865a69 f3c3d1 d6336c ffffff 8c2149 fff0f5 f6c3d4 ff9ec0 3a0b1d"],
+["มะนาว","lime","5c7a00","f2f6d9 fafce8 2a3010 66703c d5dea0 5c7a00 ffffff 3d4a0a f6f9df d0dba0 d4f23a 232b00"],
+["ช็อกโกแลต","cocoa","8b4a2b","efe4da f8f0e8 2e1f17 7a6154 d9c5b5 8b4a2b ffffff 3c2518 f6ece3 d9c3b3 e8b07a 2a1408"],
+["นีออนกลางคืน","neon","00e0b8","0d0f1a 171a2b e8ecff 9aa3c7 2b3052 00e0b8 04201a 090b14 e8ecff 9aa3c7 ff3df2 21021f d"],
+["หมึกขาวดำ","mono","151515","f2f2f2 ffffff 151515 666666 cfcfcf 151515 ffffff 151515 f5f5f5 bdbdbd f5f5f5 151515"],
+["ทองคำ","gold","e2b33c","17130b 221c10 f4ecd8 b8a982 3a3016 e2b33c 1b1405 0f0c06 f4ecd8 cdbf94 e2b33c 1b1405 d"]
+];
+function dots(){
+  const w=document.createElement("div");w.className="dots";
+  const mk=(name,key,bg,ac)=>{const b=document.createElement("button");b.type="button";b.className="dot";b.title=name;b.setAttribute("aria-label",name);b._v=key;
+    if(bg)b.style.background=`linear-gradient(135deg,${bg} 50%,${ac} 50%)`;else b.textContent="เดิม";
+    b.onclick=()=>{S.pal=key;apply();};w.append(b);};
+  mk("ตามเทมเพลต",null);
+  PALS.forEach(p=>mk(p[0],p[1],"#"+p[3].split(" ")[0],"#"+p[2]));
+  ctl.push(()=>[...w.children].forEach(b=>b.setAttribute("aria-pressed",b._v===S.pal)));
+  return w;
+}
+row("เทมเพลตหน้าเว็บ",chipset(TPL,"tpl"));
+row("ชุดสี",dots());
+row("โหมดสี",chipset([["อัตโนมัติ",null],["สว่าง","light"],["มืด","dark"],["กระดาษ","sepia"]],"theme"));
+row("ตัวอักษร",chipset([["ตามเทมเพลต",null],["มีเชิง","serif"],["ไม่มีเชิง","sans"]],"ff"));
+row("ขนาดตัวอักษร",slider("fs",.9,1.8,.05));
+row("ระยะห่างบรรทัด",slider("lh",1.5,2.6,.05));
+row("ความกว้างข้อความในหน้าอ่าน",chipset([["แคบ",26],["พอดี",32],["กว้าง",40]],"w"));
+row("สีเน้น",chipset([["เดิม",null],["แดง",["#a8323f","#fff"],"#a8323f"],["เขียว",["#1f7a6d","#fff"],"#1f7a6d"],["น้ำเงิน",["#4a52b8","#fff"],"#4a52b8"],["เหลือง",["#e0a526","#1b1405"],"#e0a526"]],"ac"));
+function paint(){
+  document.querySelectorAll("[data-ci]").forEach(el=>{
+    const i=+el.dataset.ci,h=(i*47+190)%360,pa=S.ct==="pastel";
+    let a=`hsl(${h} 38% 30%)`,b=`hsl(${(h+40)%360} 45% 18%)`;
+    if(S.ct==="mono"){a="#2e2e2e";b="#0d0d0d";}
+    else if(S.ct==="web"){a="var(--accent)";b="var(--hero)";}
+    else if(pa){a=`hsl(${h} 62% 84%)`;b=`hsl(${(h+40)%360} 55% 72%)`;}
+    const L=`rgba(${pa?"0,0,0,.09":"255,255,255,.16"})`;
+    const base=S.cp==="flat"?`linear-gradient(${a},${a})`:`linear-gradient(160deg,${a},${b})`;
+    const ov={dots:`radial-gradient(${L} 2px,transparent 2.6px) 0 0/14px 14px,`,stripe:`repeating-linear-gradient(135deg,${L} 0 7px,transparent 7px 16px),`,circle:`radial-gradient(circle at 78% 24%,${L} 0 30%,transparent 31%),radial-gradient(circle at 20% 90%,${L} 0 18%,transparent 19%),`,grid:`linear-gradient(${L} 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,${L} 1px,transparent 1px) 0 0/18px 18px,`}[S.cp]||"";
+    const raw=COV[i]||SCV[i],im=okImg(raw)?raw:null;el.style.background=im?`url(${im}) center/cover no-repeat`:ov+base;el.classList.toggle("img",!!im);
+    el.style.color=pa?"#1b2433":"#fff";
+    const o2=el.querySelector(".sy");if(o2)o2.remove();
+    if(S.cy&&!im){const s=document.createElement("i");s.className="sy";s.textContent=S.cy;el.append(s);}
+  });
+}
+const cvHead=document.createElement("h2");cvHead.className="sec";cvHead.style.cssText="font-size:1.2rem;margin-top:18px";cvHead.textContent="ตกแต่งปกหนังสือ";pp.append(cvHead);
+const pv=document.createElement("div");pv.className="cover pv";pv.dataset.ci=3;
+const pt=document.createElement("div");pt.className="t";pt.textContent="ตัวอย่างปก";pv.append(pt);pp.append(pv);
+function imgToCover(file,cb){
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{
+    const W=320,Hh=480,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d");
+    const s=Math.max(W/im.width,Hh/im.height),w=im.width*s,h=im.height*s;
+    x.drawImage(im,(W-w)/2,(Hh-h)/2,w,h);cb(c.toDataURL("image/jpeg",.82));};
+    im.onerror=()=>cb(null);im.src=fr.result;};
+  fr.onerror=()=>cb(null);fr.readAsDataURL(file);
+}
+function saveCov(){return store("covers",COV);}
+function upCover(i,file){
+  if(!file)return;
+  imgToCover(file,d=>{
+    if(!d){msg("ใช้ไฟล์นี้ไม่ได้ ลองไฟล์รูป JPG หรือ PNG");return;}
+    const old=COV[i];COV[i]=d;
+    if(!saveCov()){if(old)COV[i]=old;else delete COV[i];msg("พื้นที่เก็บในเครื่องเต็ม ลองลบปกเดิมบางเล่มก่อน");return;}
+    paint();msg("ใส่ปกให้เล่มนี้แล้ว");
+  });
+}
+const ks2=Object.keys(CH).map(Number).sort((p,q)=>p-q);
+const sel=document.createElement("select");sel.setAttribute("aria-label","เลือกเล่มที่จะใส่ปก");
+ks2.forEach(i=>{const o=document.createElement("option");o.value=i;o.textContent=B[i][0];sel.append(o);});
+const cvMsg=document.createElement("p");cvMsg.style.cssText="margin:8px 0 0;font-size:.85rem;color:var(--soft)";
+const msg=t=>{cvMsg.textContent=t;};
+const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;
+const ub=document.createElement("button");ub.className="btn main";ub.type="button";ub.textContent="เลือกรูปจากเครื่อง";ub.onclick=()=>fi.click();
+const db=document.createElement("button");db.className="btn alt";db.type="button";db.textContent="ลบรูปปกเล่มนี้";
+const upw=document.createElement("div");upw.className="actions";upw.append(ub,db);
+sel.onchange=()=>{if(!B[sel.value])return;pv.dataset.ci=sel.value;pt.textContent=B[sel.value][0];paint();};
+fi.onchange=()=>{upCover(+sel.value,fi.files[0]);fi.value="";};
+db.onclick=()=>{delete COV[sel.value];saveCov();paint();msg("ลบรูปปกแล้ว");};
+const ucw=document.createElement("div");ucw.append(sel,upw,cvMsg,fi);
+row("ใส่ปกจากรูปของคุณ",ucw);
+pv.dataset.ci=sel.value;pt.textContent=B[sel.value][0];
+row("ลวดลาย",chipset([["ไล่สี","grad"],["สีเรียบ","flat"],["จุด","dots"],["ริ้ว","stripe"],["วงกลม","circle"],["ตาราง","grid"]],"cp"));
+row("โทนสีปก",chipset([["ตามเรื่อง","story"],["สีของเว็บ","web"],["พาสเทล","pastel"],["ขาวดำ","mono"]],"ct"));
+row("ลายประดับ",chipset([["ไม่มี",null],["ดาว","✦"],["ดอกไม้","❀"],["จันทร์","☾"],["หัวใจ","♥"],["ใบไม้","❦"]],"cy"));
+row("มุมปก",chipset([["เดิม",null],["เหลี่ยม","sq"],["โค้งเล็ก","rd"],["โค้งมน","bb"]],"cc"));
+row("ตัวอักษรชื่อเรื่อง",chipset([["ตามเว็บ",null],["ลายมือ","hand"],["ไม่มีเชิง","sans"]],"cf"));
+row("การจัดวางชื่อ",chipset([["ชิดซ้าย","left"],["กึ่งกลาง","center"]],"ca"));
+row("ริบบิ้นคั่นหนังสือ",chipset([["มี",true],["ไม่มี",false]],"cr"));
+$("cvb").onclick=()=>{pp.hidden=false;cvHead.scrollIntoView({block:"start"});};
+const acts=document.createElement("div");acts.className="actions";
+const rs=document.createElement("button");rs.className="btn alt";rs.type="button";rs.textContent="คืนค่าเดิม";rs.onclick=()=>{S={...DEF};apply();};
+const cl=document.createElement("button");cl.className="btn main";cl.type="button";cl.textContent="เสร็จแล้ว";cl.onclick=()=>{pp.hidden=true;};
+acts.append(rs,cl);pp.append(acts);document.body.append(pp);
+const ob=document.createElement("button");ob.className="tool";ob.type="button";ob.textContent="ปรับแต่ง";ob.onclick=()=>{pp.hidden=!pp.hidden;};
+document.querySelector(".top nav").append(ob);
+addEventListener("keydown",e=>{if(e.key==="Escape")pp.hidden=true;});
+const hs=chipset(TPL,"tpl"),hl=document.createElement("span");hl.textContent="เลือกหน้าตาเว็บตามใจ";$("tpls").append(hl,hs);
+const hl2=document.createElement("span");hl2.textContent="เลือกสีตามใจ";hl2.style.marginTop="18px";$("tpls").append(hl2,dots());
+let H=[];
+try{H=JSON.parse(localStorage.getItem("hist")||"[]");}catch(e){}
+const cont=document.createElement("a");cont.className="s";cont.href="#mood";cont.hidden=true;document.querySelector(".cta").append(cont);
+function ago(t){const m=Math.floor((Date.now()-t)/60000);if(m<1)return"เมื่อสักครู่";if(m<60)return m+" นาทีที่แล้ว";const h=Math.floor(m/60);if(h<24)return h+" ชั่วโมงที่แล้ว";return Math.floor(h/24)+" วันที่แล้ว";}
+function saveH(){store("hist",H);}
+function logRead(i){const o=H.find(x=>x.i===i);H=H.filter(x=>x.i!==i);H.unshift({i,t:Date.now(),n:(o?o.n:0)+1});H=H.slice(0,12);saveH();renderHist();}
+function renderHist(){
+  const l=$("hlist");l.innerHTML="";
+  const ok=H.filter(x=>CH[x.i]);
+  $("hclear").hidden=!ok.length;
+  if(!ok.length){const p=document.createElement("p");p.className="hint";p.textContent="ยังไม่มีประวัติ เปิดอ่านเล่มไหนสักเล่ม แล้วรายการจะมาอยู่ที่นี่";l.append(p);cont.hidden=true;return;}
+  ok.forEach((x,k)=>{
+    const b=document.createElement("button");b.type="button";b.className="hitem";
+    const th=document.createElement("span");th.className="th";th.dataset.ci=x.i;
+    const tx=document.createElement("span");tx.className="htx";
+    const a=document.createElement("b");a.textContent=B[x.i][0];
+    const s=document.createElement("small");s.textContent=(k===0?"อ่านล่าสุด · ":"")+ago(x.t)+" · อ่านแล้ว "+x.n+" ครั้ง"+(POS[x.i]>0.03&&POS[x.i]<0.97?" · ค้างที่ "+Math.round(POS[x.i]*100)+"%":"");
+    tx.append(a,s);b.append(th,tx);b.onclick=()=>read(x.i);l.append(b);
+  });
+  cont.textContent="อ่านต่อ: "+B[ok[0].i][0];cont.hidden=false;cont.onclick=e=>{e.preventDefault();read(ok[0].i);};
+  paint();
+}
+$("hclear").onclick=()=>{H=[];saveH();renderHist();};
+renderHist();
+let MN={next:0,items:[]};
+try{const x=JSON.parse(localStorage.getItem("mine")||"null");if(x&&Array.isArray(x.items))MN=x;}catch(e){}
+const BASE=B.length,PH=()=>["","","","","",""];
+let EDIT=null;
+const wmsg=t=>{$("wmsg").textContent=t;};
+function saveMine(){return store("mine",MN);}
+function mkRec(r){
+  const ps=r.p.split("\n").map(s=>s.trim()).filter(Boolean);
+  const f=ps.find(s=>s[0]!=="#")||"";
+  B[BASE+r.n]=[r.t,"",r.m,r.d,f.length>70?f.slice(0,70)+"…":f,"เรื่องที่คุณเขียนเอง"];
+  CH[BASE+r.n]=[r.c||"บทแรก",ps];
+}
+for(let n=0;n<MN.next;n++)B[BASE+n]=PH();
+MN.items.forEach(mkRec);
+const wm=$("wm"),wd=$("wd");
+[["","ไม่ระบุ"],...MOODS].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;wm.append(o);});
+TIMES.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;wd.append(o);});
+wd.value="s20";
+function resetForm(){EDIT=null;["wt","wc","wb"].forEach(k=>{$(k).value="";});wm.value="";wd.value="s20";$("ws").textContent="บันทึกเป็นเล่มบนชั้น";$("wx").hidden=true;store("draft",null);}
+function shelfBtn(i){
+  const m=document.createElement("button");m.className="mini";m.type="button";m.dataset.ci=i;m.dataset.mine="1";
+  const t=document.createElement("b");t.textContent=B[i][0];m.append(t);m.onclick=()=>read(i);shelf.append(m);
+}
+function delMine(n){
+  const i=BASE+n;
+  MN.items=MN.items.filter(x=>x.n!==n);saveMine();
+  delete CH[i];B[i]=PH();delete COV[i];saveCov();H=H.filter(x=>x.i!==i);saveH();FAV=FAV.filter(x=>x!==i);store("fav",FAV);delete POS[i];store("pos",POS);
+  if(EDIT===n)resetForm();
+  syncMine();
+}
+function renderMine(){
+  const l=$("mine");l.innerHTML="";
+  if(!MN.items.length){const p=document.createElement("p");p.className="hint";p.textContent="ยังไม่มีเล่มที่คุณเขียน เริ่มจากกรอกฟอร์มด้านบนได้เลย";l.append(p);return;}
+  MN.items.forEach(r=>{
+    const i=BASE+r.n,d=document.createElement("div");d.className="mrow";
+    const th=document.createElement("span");th.className="th";th.dataset.ci=i;
+    const tx=document.createElement("span");tx.className="htx";
+    const a=document.createElement("b");a.textContent=r.t;
+    const s=document.createElement("small");s.textContent=(r.c||"บทแรก")+stat(r);tx.append(a,s);d.append(th,tx);
+    const mkb=(txt,fn)=>{const b=document.createElement("button");b.type="button";b.className="tool";b.textContent=txt;b.onclick=fn;d.append(b);return b;};
+    mkb("อ่าน",()=>read(i));if(DB&&ME)mkb(r.sid&&MYSUB[r.sid]?"ส่งใหม่":"ส่งขึ้นชั้นรวม",()=>submit(r));
+    mkb("แก้ไข",()=>{EDIT=r.n;$("wt").value=r.t;$("wc").value=r.c||"";$("wb").value=r.p;wm.value=r.m;wd.value=r.d;$("ws").textContent="บันทึกการแก้ไข";$("wx").hidden=false;$("write").scrollIntoView({behavior:"smooth"});wmsg("กำลังแก้ไข: "+r.t);});
+    const del=mkb("ลบ",()=>{if(del.dataset.s){delMine(r.n);}else{del.dataset.s="1";del.textContent="ยืนยันลบ";setTimeout(()=>{del.dataset.s="";del.textContent="ลบ";},3500);}});
+    l.append(d);
+  });
+}
+function syncMine(){
+  shelf.querySelectorAll("[data-mine]").forEach(e=>e.remove());
+  sel.querySelectorAll("[data-mine]").forEach(e=>e.remove());
+  MN.items.forEach(r=>{const i=BASE+r.n;shelfBtn(i);const o=document.createElement("option");o.value=i;o.dataset.mine="1";o.textContent=r.t;sel.append(o);});
+  ks.length=0;Object.keys(CH).map(Number).sort((p,q)=>p-q).forEach(x=>ks.push(x));
+  renderMine();renderHist();renderFav();paint();
+}
+$("ws").onclick=()=>{
+  const t=$("wt").value.trim(),b=$("wb").value.trim();
+  if(!t||!b){wmsg("กรอกชื่อเรื่องและเนื้อเรื่องก่อนนะ");return;}
+  const old=JSON.stringify(MN),ed=EDIT!==null;
+  const rec={n:ed?EDIT:MN.next,t,c:$("wc").value.trim(),p:b.slice(0,20000),m:wm.value,d:wd.value,sid:ed?(MN.items.find(x=>x.n===EDIT)||{}).sid:undefined};
+  if(ed)MN.items=MN.items.map(x=>x.n===EDIT?rec:x);else{MN.items.push(rec);MN.next++;}
+  if(!saveMine()){MN=JSON.parse(old);wmsg("พื้นที่เก็บในเครื่องเต็ม ลองลดความยาวหรือลบเล่มเก่า");return;}
+  B[BASE+rec.n]=PH();mkRec(rec);resetForm();syncMine();
+  wmsg(ed?"บันทึกการแก้ไขแล้ว":"เพิ่มเล่มในชั้นหนังสือแล้ว กดอ่านได้จากรายการด้านล่าง");
+};
+$("wx").onclick=()=>{resetForm();wmsg("");};
+syncMine();
+let CL=null,UID=null,loaded=false,covLast={},META={},RTS=0;
+try{META=JSON.parse(localStorage.getItem("meta")||"{}");}catch(e){}
+const tm={},pend={},dirty={},retry={},sv=document.createElement("span");
+sv.className="sv";sv.setAttribute("aria-live","polite");sv.textContent="บันทึกอัตโนมัติ";
+document.querySelector(".top nav").append(sv);
+const setSt=t=>{sv.textContent=t;};
+function store(k,v,ts){
+  ts=ts||RTS;let ok=true;
+  if(!ts){let pv=null;try{pv=localStorage.getItem(k);}catch(e){}if(pv===JSON.stringify(v)&&META[k]){pend[k]=v;return true;}}
+  pend[k]=v;META[k]=ts||Date.now();
+  try{localStorage.setItem(k,JSON.stringify(v));localStorage.setItem("meta",JSON.stringify(META));}catch(e){ok=false;}
+  if(CL&&loaded&&!ts)queue(k);
+  else if(!CL&&ok)setSt("บันทึกอัตโนมัติ · ในเครื่องนี้");
+  return ok||!!CL;
+}
+function queue(k){dirty[k]=1;clearTimeout(tm[k]);setSt("กำลังบันทึก…");tm[k]=setTimeout(()=>push(k),800);}
+async function push(k){
+  try{
+    const base="data/users/"+UID;
+    if(k==="covers"){
+      const c=pend.covers||COV;
+      for(const i of Object.keys(c))if(covLast[i]!==c[i]){await CL.doc(base+"/lists/covers/"+i).set({d:c[i]});covLast[i]=c[i];}
+      for(const i of Object.keys(covLast))if(!(i in c)){await CL.doc(base+"/lists/covers/"+i).delete();delete covLast[i];}
+    }else await CL.doc(base+"/"+k).set({json:JSON.stringify(pend[k]),t:META[k]||Date.now()});
+    delete dirty[k];retry[k]=0;
+    if(!Object.keys(dirty).length)setSt("บันทึกอัตโนมัติ · ซิงก์ไปยังบัญชีแล้ว");
+  }catch(e){
+    setSt("ซิงก์ไม่สำเร็จ · เก็บในเครื่องแล้ว จะลองใหม่อัตโนมัติ");
+    retry[k]=Math.min(60000,(retry[k]||2000)*2);tm[k]=setTimeout(()=>push(k),retry[k]);
+  }
+}
+addEventListener("online",()=>{if(CL&&loaded)Object.keys(dirty).forEach(queue);});
+function mergeHist(a,b){
+  const m={};[...a,...b].forEach(x=>{const o=m[x.i];m[x.i]=o?{i:x.i,t:Math.max(o.t,x.t),n:Math.max(o.n,x.n)}:x;});
+  return Object.values(m).sort((p,q)=>q.t-p.t).slice(0,12);
+}
+function adopt(k,v,t){
+  RTS=t;
+  try{
+    if(k==="pref"){S={...DEF,...v};store("pref",S,t);apply();}
+    else if(k==="mine"){const mx=Math.max(MN.next,v.next);for(let n=0;n<mx;n++){B[BASE+n]=PH();delete CH[BASE+n];}MN=v;MN.items.forEach(mkRec);store("mine",MN,t);syncMine();}
+    else if(k==="fav"){FAV=v;store("fav",FAV,t);renderFav();}
+    else if(k==="pos"){POS=v;store("pos",POS,t);}
+    else if(k==="draft"&&v&&!$("wt").value&&!$("wb").value){fillDraft(v);store("draft",v,t);}
+  }finally{RTS=0;}
+}
+function reconcile(k,s){
+  const loc=META[k]||0,cur={pref:()=>S,hist:()=>H,mine:()=>MN,draft:()=>pend.draft,fav:()=>FAV,pos:()=>POS};
+  if(s.exists){
+    const d=s.data(),v=JSON.parse(d.json),t=d.t||0;
+    if(k==="hist"){H=mergeHist(H,v);const same=JSON.stringify(H)===JSON.stringify(v);if(same){RTS=t;store("hist",H,t);RTS=0;}else store("hist",H);renderHist();}
+    else if(t>loc||(t===0&&loc===0))adopt(k,v,t);
+    else if(t<loc)queue(k);
+  }else if(!s.metadata.fromCache){
+    const has=k==="hist"?H.length:k==="mine"?MN.items.length:k==="pref"?1:k==="fav"?FAV.length:k==="pos"?Object.keys(POS).length:0;
+    if(has)store(k,cur[k]());
+  }
+}
+function fillDraft(d){
+  $("wt").value=d.t||"";$("wc").value=d.c||"";$("wb").value=d.b||"";wm.value=d.m||"";wd.value=d.d||"s20";
+  EDIT=(d.e!=null&&MN.items.some(x=>x.n===d.e))?d.e:null;
+  if(EDIT!==null){$("ws").textContent="บันทึกการแก้ไข";$("wx").hidden=false;}
+}
+try{const d=JSON.parse(localStorage.getItem("draft")||"null");if(d)fillDraft(d);}catch(e){}
+const saveDraft=()=>store("draft",{t:$("wt").value,c:$("wc").value,b:$("wb").value,m:wm.value,d:wd.value,e:EDIT});
+["wt","wc","wb"].forEach(k=>$(k).addEventListener("input",saveDraft));
+["wm","wd"].forEach(k=>$(k).addEventListener("change",saveDraft));
+function doImport(txt){
+  const o=JSON.parse(txt),map={};
+  if(o.pref){S={...DEF,...o.pref};apply();}
+  if(o.hist){H=mergeHist(H,o.hist);saveH();renderHist();}
+  if(o.mine&&o.mine.items)o.mine.items.forEach(r=>{
+    if(MN.items.some(x=>x.t===r.t&&x.p===r.p))return;
+    const nn=MN.next++,nr={...r,n:nn};delete nr.sid;map[r.n]=nn;B[BASE+nn]=PH();MN.items.push(nr);mkRec(nr);
+  });
+  saveMine();
+  if(o.covers)Object.keys(o.covers).forEach(k=>{const i=+k;if(i<BASE)COV[i]=o.covers[k];else if(map[i-BASE]!==undefined)COV[BASE+map[i-BASE]]=o.covers[k];});
+  saveCov();syncMine();paint();
+}
+{
+  const w=document.createElement("div"),ta=document.createElement("textarea"),mg=document.createElement("p"),bw=document.createElement("div");
+  ta.rows=4;ta.style.width="100%";ta.placeholder="ข้อมูลสำรองจะขึ้นที่นี่ หรือวางข้อมูลที่เคยสำรองไว้เพื่อนำเข้า";
+  mg.style.cssText="margin:6px 0 0;font-size:.85rem;color:var(--soft)";bw.className="actions";
+  const mkb=(t,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=t;b.onclick=fn;bw.append(b);};
+  mkb("สร้างข้อมูลสำรอง",()=>{ta.value=JSON.stringify({v:1,pref:S,hist:H,mine:MN,covers:COV});ta.select();mg.textContent="คัดลอกข้อความนี้เก็บไว้ที่อื่นได้เลย";});
+  mkb("นำเข้าข้อมูล",()=>{try{doImport(ta.value);mg.textContent="นำเข้าแล้ว";}catch(e){mg.textContent="ข้อมูลไม่ถูกต้อง นำเข้าไม่ได้";}});
+  w.append(ta,bw,mg);row("สำรอง / ย้ายข้อมูล",w);pp.insertBefore(pp.lastChild,acts);
+}
+(async()=>{
+  try{
+    const user=await claude.use("user"),db=await claude.use("db");
+    if(!user||!db)return;
+    const id=await user.id();if(!id)return;
+    UID=id;CL=db;const base="data/users/"+id;
+    const keys=["pref","hist","mine","draft","fav","pos"];
+    const snaps=await Promise.all(keys.map(k=>db.doc(base+"/"+k).get()));
+    const cs=await db.collection(base+"/lists/covers").get();
+    loaded=true;
+    keys.forEach((k,j)=>reconcile(k,snaps[j]));
+    const remote={};cs.docs.forEach(x=>{remote[x.id]=x.data().d;});
+    let ch=false;Object.keys(remote).forEach(i=>{if(COV[i]===undefined){COV[i]=remote[i];ch=true;}});
+    covLast={...remote};
+    if(ch){RTS=Date.now();saveCov();RTS=0;paint();}
+    if(Object.keys(COV).some(i=>remote[i]!==COV[i]))queue("covers");
+    ["pref","hist","mine","fav","pos"].forEach(k=>db.doc(base+"/"+k).onSnapshot(s=>{if(!s.metadata.hasPendingWrites)reconcile(k,s);},()=>{}));
+    setSt("บันทึกอัตโนมัติ · ซิงก์ไปยังบัญชีแล้ว");
+  }catch(e){}
+})();
+
+function favBtn(i){
+  const b=document.createElement("button");b.type="button";b.className="btn alt";
+  const up=()=>{b.textContent=FAV.includes(i)?"♥ เก็บเป็นเล่มโปรดแล้ว":"♡ เก็บเป็นเล่มโปรด";};up();
+  b.onclick=()=>{FAV=FAV.includes(i)?FAV.filter(x=>x!==i):[i,...FAV];store("fav",FAV);up();renderFav();};
+  return b;
+}
+function renderFav(){
+  const l=$("favl");l.innerHTML="";
+  const ids=FAV.filter(i=>CH[i]);
+  if(!ids.length){const p=document.createElement("p");p.className="hint";p.textContent="ยังไม่มีเล่มโปรด กดหัวใจที่เล่มที่ชอบเพื่อเก็บไว้ที่นี่";l.append(p);return;}
+  ids.forEach(i=>{
+    const b=document.createElement("button");b.type="button";b.className="hitem";
+    const th=document.createElement("span");th.className="th";th.dataset.ci=i;
+    const tx=document.createElement("span");tx.className="htx";
+    const a=document.createElement("b");a.textContent=B[i][0];
+    const s=document.createElement("small");s.textContent=CH[i][0]+(POS[i]>0.03&&POS[i]<0.97?" · ค้างที่ "+Math.round(POS[i]*100)+"%":"");
+    tx.append(a,s);b.append(th,tx);b.onclick=()=>read(i);l.append(b);
+  });
+  paint();
+}
+let pt2=0;
+addEventListener("scroll",()=>{
+  const r=document.querySelector(".reader");if(!r||CURI==null)return;
+  clearTimeout(pt2);
+  pt2=setTimeout(()=>{
+    const rc=r.getBoundingClientRect(),v=Math.round(Math.max(0,Math.min(1,(innerHeight*0.35-rc.top)/(r.offsetHeight||1)))*100)/100;
+    if(v>0.02&&POS[CURI]!==v){POS[CURI]=v;store("pos",POS);}
+  },1200);
+},{passive:true});
+const RL={inappropriate:"เนื้อหาไม่เหมาะสม",copyright:"ละเมิดลิขสิทธิ์",privacy:"เปิดเผยข้อมูลส่วนบุคคล",other:"อื่นๆ"};
+function reportUI(i){
+  const id=SREV[i],w=document.createElement("div");w.style.marginTop="14px";
+  const tg=document.createElement("button");tg.type="button";tg.className="tool";tg.textContent="รายงานเรื่องนี้";
+  const bx=document.createElement("div");bx.hidden=true;bx.className="wform";bx.style.marginTop="10px";
+  const sl=document.createElement("select");
+  Object.keys(RL).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=RL[k];sl.append(o);});
+  const ni=document.createElement("input");ni.maxLength=300;ni.placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)";
+  const sb=document.createElement("button");sb.type="button";sb.className="btn alt";sb.textContent="ส่งรายงานให้เจ้าของ";
+  const mg=document.createElement("p");mg.className="wmsg";
+  sb.onclick=async()=>{
+    try{
+      await DB.doc("reports/"+ME).set({ts:Date.now()});
+      await DB.doc("reports/"+ME+"/items/"+id).set({sid:id,reason:sl.value,note:ni.value.trim().slice(0,300),ts:Date.now()});
+      mg.textContent="ส่งรายงานให้เจ้าของแล้ว ขอบคุณที่ช่วยดูแลชั้นรวม";
+    }catch(e){mg.textContent="ส่งไม่สำเร็จ ต้องมีสิทธิ์ผู้ร่วมใช้งานขึ้นไป";}
+  };
+  tg.onclick=()=>{bx.hidden=!bx.hidden;};
+  bx.append(sl,ni,sb,mg);w.append(tg,bx);return w;
+}
+function reportRow(rp){
+  const d=document.createElement("div");d.className="mrow";d.style.cssText="flex-direction:column;align-items:stretch";
+  const t=SH[rp.id];
+  const h=document.createElement("b");h.textContent=t?t.t:"(เรื่องนี้ไม่อยู่บนชั้นรวมแล้ว)";
+  const m=document.createElement("small");m.textContent=(RL[rp.reason]||"อื่นๆ")+(rp.note?" · "+rp.note:"");
+  const ac=document.createElement("div");ac.className="actions";
+  const run=fn=>async()=>{try{await fn();await loadReview();await loadReports();}catch(e){m.textContent="ทำรายการไม่สำเร็จ ลองใหม่อีกครั้ง";}};
+  const mk=(txt,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=txt;b.onclick=fn;ac.append(b);};
+  mk("ถอดเรื่องออกจากชั้นรวม","btn main",run(async()=>{
+    await DB.doc("shelf/"+rp.id).delete();
+    const e=LASTALL.find(x=>x.id===rp.id);
+    if(e)await DB.doc("submissions/"+e.a+"/stories/"+e.id).update({status:"rejected",note:"ถูกรายงานและถอดออกโดยเจ้าของ"});
+    for(const x of LASTREP.filter(x=>x.id===rp.id))await DB.doc("reports/"+x.a+"/items/"+x.id).delete();
+  }));
+  mk("ปิดรายงาน (ไม่พบปัญหา)","btn alt",run(async()=>{await DB.doc("reports/"+rp.a+"/items/"+rp.id).delete();}));
+  d.append(h,m,ac);return d;
+}
+async function loadReports(){
+  const box=$("rplist");
+  try{
+    const au=await DB.collection("reports").get(),all=[];
+    for(const a of au.docs){const ss=await DB.collection("reports/"+a.id+"/items").get();ss.docs.forEach(x=>all.push({a:a.id,id:x.id,...x.data()}));}
+    LASTREP=all;REPN=all.length;setBadge();
+    box.innerHTML="";
+    if(!all.length){box.textContent="ยังไม่มีรายงาน";return;}
+    all.sort((x,y)=>(y.ts||0)-(x.ts||0)).forEach(rp=>box.append(reportRow(rp)));
+  }catch(e){box.textContent="โหลดรายงานไม่สำเร็จ";}
+}
+$("wipe").onclick=async()=>{
+  const b=$("wipe");
+  if(!b.dataset.s){b.dataset.s="1";b.textContent="ยืนยัน: ลบข้อมูลของฉันทั้งหมด";setTimeout(()=>{b.dataset.s="";b.textContent="ลบข้อมูลของฉันทั้งหมด";},4000);return;}
+  b.disabled=true;b.textContent="กำลังลบ…";
+  let ok=true;loaded=false;
+  if(CL&&UID){
+    try{
+      const base="data/users/"+UID;
+      for(const k of ["pref","hist","mine","draft","fav","pos"])await CL.doc(base+"/"+k).delete();
+      for(const i of Object.keys(covLast))await CL.doc(base+"/lists/covers/"+i).delete();
+      const ss=await CL.collection("submissions/"+UID+"/stories").get();
+      for(const d of ss.docs)await CL.doc("submissions/"+UID+"/stories/"+d.id).delete();
+      await CL.doc("submissions/"+UID).delete();
+    }catch(e){ok=false;}
+  }
+  try{["pref","hist","mine","draft","fav","pos","meta","covers","pen"].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  if(!ok){b.disabled=false;b.textContent="ลบข้อมูลบนบัญชีไม่ครบ ลองใหม่อีกครั้ง";return;}
+  location.reload();
+};
+function okImg(v){return typeof v==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v);}
+function putBook(i,r,by){
+  const ps=r.p.split("\n").map(s=>s.trim()).filter(Boolean),f=ps.find(s=>s[0]!=="#")||"";
+  B[i]=[r.t,"",r.m,r.d,f.length>70?f.slice(0,70)+"…":f,by];
+  CH[i]=[(r.c||"บทแรก")+" · "+by,ps];
+}
+function stat(r){
+  const m=MYSUB[r.sid];if(!m)return"";
+  return " · "+({pending:"รอเจ้าของตรวจ",approved:"อนุมัติแล้ว ขึ้นชั้นรวม",rejected:"ไม่ผ่าน"+(m.note?": "+m.note:"")}[m.status]||"");
+}
+async function submit(r){
+  if(r.p.length>12000){wmsg("เรื่องยาวเกิน 12,000 ตัวอักษร ย่อก่อนส่งนะ");return;}
+  if(!r.sid){r.sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);saveMine();}
+  const pen=$("wpn").value.trim().slice(0,30);
+  try{localStorage.setItem("pen",pen);}catch(e){}
+  try{
+    await DB.doc("submissions/"+ME).set({ts:Date.now()});
+    await DB.doc("submissions/"+ME+"/stories/"+r.sid).set({t:r.t,c:r.c||"",p:r.p,m:r.m,d:r.d,pen,cv:okImg(COV[BASE+r.n])?COV[BASE+r.n]:"",status:"pending",note:"",ts:Date.now()});
+    wmsg("ส่งให้เจ้าของตรวจแล้ว ดูสถานะได้ที่รายการเล่มของฉัน");
+  }catch(e){wmsg("ส่งไม่สำเร็จ ต้องมีสิทธิ์ผู้ร่วมใช้งาน (Contributor) ขึ้นไป");}
+}
+function applyShared(){
+  Object.keys(SIDX).forEach(id=>{if(!SH[id]){const i=SIDX[id];delete CH[i];delete B[i];delete SREV[i];delete SIDX[id];delete SCV[i];}});
+  Object.keys(SH).forEach(id=>{
+    if(SIDX[id]===undefined){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%900000;let i=100000+h;while(SREV[i])i++;SIDX[id]=i;SREV[i]=id;}
+    const r=SH[id];putBook(SIDX[id],r,"โดย "+(r.pen||"ผู้อ่านท่านหนึ่ง"));SCV[SIDX[id]]=r.cv||"";
+  });
+  syncMine();renderCommunity();
+}
+function renderCommunity(){
+  const l=$("cshelf");l.innerHTML="";
+  const ids=Object.keys(SH).sort((a,b)=>(SH[b].ts||0)-(SH[a].ts||0));
+  if(!ids.length){const p=document.createElement("p");p.className="hint";p.textContent=DB?"ยังไม่มีเรื่องบนชั้นรวม":"ล็อกอิน claude.ai เพื่อดูชั้นรวมจากผู้อ่าน";l.append(p);return;}
+  ids.forEach(id=>{
+    const i=SIDX[id],r=SH[id],b=document.createElement("button");b.type="button";b.className="hitem";
+    const th=document.createElement("span");th.className="th";th.dataset.ci=i;
+    const tx=document.createElement("span");tx.className="htx";
+    const a=document.createElement("b");a.textContent=r.t;
+    const s=document.createElement("small");s.textContent="โดย "+(r.pen||"ผู้อ่านท่านหนึ่ง")+" · "+(r.c||"บทแรก");
+    tx.append(a,s);b.append(th,tx);b.onclick=()=>read(i);l.append(b);
+  });
+  paint();
+}
+function reviewRow(it){
+  const d=document.createElement("div");d.className="mrow";d.style.cssText="flex-direction:column;align-items:stretch";
+  const h=document.createElement("b");h.textContent=it.t;
+  const mt=document.createElement("small");
+  mt.textContent=`${it.c||"บทแรก"} · โดย ${it.pen||"ไม่ระบุนามปากกา"} · สถานะ: ${{pending:"รอตรวจ",approved:"อนุมัติแล้ว",rejected:"ไม่อนุมัติ"}[it.status]||""}`;
+  const dt=document.createElement("details"),sm=document.createElement("summary");sm.textContent="อ่านและแก้ไขเนื้อเรื่อง";
+  const ta=document.createElement("textarea");ta.rows=8;ta.value=it.p;ta.style.cssText="width:100%;margin-top:8px";dt.append(sm,ta);
+  const ni=document.createElement("input");ni.placeholder="หมายเหตุถึงผู้เขียน (ถ้ามี)";ni.value=it.note||"";ni.maxLength=200;
+  const ac=document.createElement("div");ac.className="actions";
+  const sref=()=>DB.doc("submissions/"+it.a+"/stories/"+it.id);
+  const run=fn=>async()=>{try{await fn();await loadReview();}catch(e){mt.textContent="ทำรายการไม่สำเร็จ ลองใหม่อีกครั้ง";}};
+  const mkb=(t,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=t;b.onclick=fn;ac.append(b);return b;};
+  mkb("อนุมัติขึ้นชั้นรวม","btn main",run(async()=>{await DB.doc("shelf/"+it.id).set({t:it.t,c:it.c||"",p:ta.value,m:it.m,d:it.d,pen:it.pen||"",cv:okImg(it.cv)?it.cv:"",ts:it.ts});await sref().update({status:"approved",note:ni.value.trim(),p:ta.value});}));
+  mkb("ไม่อนุมัติ / ถอดออก","btn alt",run(async()=>{await DB.doc("shelf/"+it.id).delete();await sref().update({status:"rejected",note:ni.value.trim()});}));
+  const del=mkb("ลบ","btn alt",()=>{if(del.dataset.s){run(async()=>{await DB.doc("shelf/"+it.id).delete();await sref().delete();})();}else{del.dataset.s="1";del.textContent="ยืนยันลบ";setTimeout(()=>{del.dataset.s="";del.textContent="ลบ";},3500);}});
+  if(okImg(it.cv)){const im=document.createElement("img");im.src=it.cv;im.alt="ปกที่ผู้เขียนแนบ";im.style.cssText="width:90px;border-radius:4px";d.append(im);}
+  d.append(h,mt,dt,ni,ac);return d;
+}
+function setBadge(all){
+  if(all){LASTALL=all;PENN=all.filter(x=>x.status==="pending").length;}
+  const n=PENN+REPN,l=$("rvl");
+  if(l)l.textContent="ตรวจเรื่อง"+(n?` (${n})`:"");
+  document.title=(n?`(${n}) `:"")+"ห้องสมุดตามใจ";
+}
+async function loadReview(){
+  const box=$("rlist");box.textContent="กำลังโหลด…";
+  try{
+    const au=await DB.collection("submissions").get(),all=[];
+    for(const a of au.docs){const ss=await DB.collection("submissions/"+a.id+"/stories").get();ss.docs.forEach(s=>all.push({a:a.id,id:s.id,...s.data()}));}
+    all.sort((x,y)=>(x.status==="pending"?0:1)-(y.status==="pending"?0:1)||(y.ts||0)-(x.ts||0));
+    setBadge(all);box.innerHTML="";
+    if(!all.length){box.textContent="ยังไม่มีเรื่องที่ส่งเข้ามา";return;}
+    all.forEach(it=>box.append(reviewRow(it)));
+  }catch(e){box.textContent="โหลดรายการไม่สำเร็จ";}
+}
+$("rrf").onclick=()=>{loadReview();loadReports();};
+try{$("wpn").value=localStorage.getItem("pen")||"";}catch(e){}
+(async()=>{
+  try{
+    const user=await claude.use("user"),db=await claude.use("db");
+    if(!user||!db)return;
+    DB=db;ME=await user.id();OWN=await user.isOwner();
+    db.collection("shelf").onSnapshot(sn=>{SH={};sn.docs.forEach(d=>{SH[d.id]=d.data();});applyShared();},()=>{});
+    if(ME)db.collection("submissions/"+ME+"/stories").onSnapshot(sn=>{MYSUB={};sn.docs.forEach(d=>{MYSUB[d.id]=d.data();});renderMine();},()=>{});
+    if(OWN){
+      $("review").hidden=false;
+      const rl=document.createElement("a");rl.href="#review";rl.id="rvl";rl.textContent="ตรวจเรื่อง";
+      document.querySelector(".top nav").insertBefore(rl,sv);
+      let tt=0;
+      db.collection("reports").onSnapshot(()=>{loadReports();},()=>{});
+      db.collection("submissions").onSnapshot(()=>{clearTimeout(tt);tt=setTimeout(()=>{if(!$("rlist").querySelector("details[open]"))loadReview();},800);},()=>{});
+    }
+    renderMine();
+  }catch(e){}
+})();
+renderCommunity();
+apply();
+</script>
+</body>
+</html>

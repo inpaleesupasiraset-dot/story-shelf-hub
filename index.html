@@ -973,4 +973,30 @@ renderCommunity();
 apply();
 </script>
 </body>
+  <!-- ระบบล็อกรหัสผ่านชั่วคราว -->
+<div id="temp-lock-screen" style="position:fixed;inset:0;z-index:99999;background:rgba(18,24,33,0.96);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Thai',sans-serif;color:#fff;padding:20px;">
+  <div style="background:#1b2330;border:1px solid #2f3b4d;border-radius:16px;padding:32px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.4);">
+    <h2 style="margin:0 0 8px;font-size:1.3rem;color:#ebb94f;">ห้องสมุดตามใจ (Private)</h2>
+    <p style="margin:0 0 20px;font-size:0.9rem;color:#a3aebf;">กรุณากรอกรหัสผ่านเพื่อเข้าชมเว็บไซต์</p>
+    <input type="password" id="lock-pass-input" placeholder="ใส่รหัสผ่าน..." style="width:100%;padding:12px;border-radius:8px;border:1px solid #2f3b4d;background:#121821;color:#fff;font-size:1rem;text-align:center;margin-bottom:12px;box-sizing:border-box;">
+    <button onclick="checkLockPass()" style="width:100%;padding:12px;border-radius:8px;border:none;background:#ebb94f;color:#1b1405;font-weight:bold;font-size:1rem;cursor:pointer;">เข้าสู่เว็บไซต์</button>
+    <p id="lock-err-msg" style="color:#ff6b6b;font-size:0.85rem;margin:12px 0 0;display:none;">รหัสผ่านไม่ถูกต้อง</p>
+  </div>
+</div>
+<script>
+  const SECRET_PASS = "1000"; // <-- เปลี่ยนรหัสผ่านตรงนี้ได้ตามต้องการ
+  if (sessionStorage.getItem("unlocked") === "true") {
+    document.getElementById("temp-lock-screen").style.display = "none";
+  }
+  function checkLockPass() {
+    const val = document.getElementById("lock-pass-input").value;
+    if (val === SECRET_PASS) {
+      sessionStorage.setItem("unlocked", "true");
+      document.getElementById("temp-lock-screen").style.display = "none";
+    } else {
+      document.getElementById("lock-err-msg").style.display = "block";
+    }
+  }
+</script>
+
 </html>
